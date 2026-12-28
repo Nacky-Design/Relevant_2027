@@ -20,12 +20,12 @@ svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-wi
 #ball,canvas,#base{display:block;width:100%}#ball{position:relative;pointer-events:auto;clip-path:url(#shell)}#base{position:absolute;inset:0}#shake{position:absolute;bottom:5.9%;left:50%;transform:translateX(-50%);background:linear-gradient(#ffe7c5,#c6925e);color:#41250f;border:1px solid #83562e;border-radius:40px;font-size:clamp(15px,min(2.1svh,1.5vw),26px);height:6%;width:30%;font-weight:bold;pointer-events:auto}#shake:hover{background:#ffedcb}
 #controls{opacity:0;transition:opacity .3s}#rows{position:absolute;inset:16% 4% 19%;display:grid;grid-template-columns:24% 24%;justify-content:space-between;align-content:space-between;pointer-events:none}
 label{pointer-events:auto;display:grid;letter-spacing:-.045em;font-size:min(2.1vw,3.4svh);gap:.3vh}
-output,#reset{font:400 clamp(16px,min(1.45vw,2.25svh),26px) Arial;color:#ffda9e;letter-spacing:-.02em}
+output{font:400 clamp(16px,min(1.45vw,2.25svh),26px) Arial;color:#ffda9e;letter-spacing:-.02em}
 input{appearance:none;background:radial-gradient(circle,#ffe4bb 3px,transparent 4px) center/100% 100% no-repeat,linear-gradient(to right,#ffc67e var(--val),#ffe4bb80 var(--val)) center/95% 2px no-repeat;width:100%;margin:0;height:clamp(32px,5vh,58px);cursor:pointer;touch-action:pan-y}
 input::-webkit-slider-thumb{appearance:none;border:3px solid #fff1d6;border-radius:50%;background:#eab16e;width:22px;height:22px;box-shadow:0 0 15px #ffbb5990}
 input::-moz-range-thumb{border:3px solid #fff1d6;border-radius:50%;background:#eab16e;width:16px;height:16px}
-#reset,footer button,.actions button{border:1px solid #ffe3af80;border-radius:50px;padding:.75em 1.35em;display:flex;align-items:center;gap:8px}
-#reset{position:absolute;left:4%;bottom:4%;padding:.62em 1em}
+footer button,.actions button{border:1px solid #ffe3af80;border-radius:50px;padding:.75em 1.35em;display:flex;align-items:center;gap:8px}
+
 .actions,footer{display:flex;gap:12px;font-size:clamp(17px,min(1.5vw,2.55svh),27px)}.actions{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);white-space:nowrap}
 .primary{background:#ffdcaa;color:#291906;font-weight:bold}.primary:hover{background:#fff2d8;color:#251402}
 nav,#finish,.final #controls,.final #shake,.final #intro{display:none}
@@ -43,14 +43,14 @@ body:before,body:after{content:'';height:100svh;display:block;scroll-snap-align:
 #stage{top:30%;width:min(49svh,108vw)}#shake{font-size:14px;width:36%;height:7%;bottom:5.4%}
 nav{position:absolute;top:54%;width:90%;left:5%;display:flex;justify-content:space-between;align-items:center}
 .arr{margin:0;width:36px;height:36px}#group{font:22px F;color:#ffdb9e}
-#rows{inset:61% 5% 16%;grid-template-columns:47% 47%}label{font-size:clamp(16px,4vw,22px);gap:0}output,#reset{font-size:16px}input{height:4.6svh;min-height:26px}
+#rows{inset:61% 5% 16%;grid-template-columns:47% 47%}label{font-size:clamp(16px,4vw,22px);gap:0}output{font-size:16px}input{height:4.6svh;min-height:26px}
 #rows label{grid-area:auto!important}#rows:not(.job) label:nth-child(n+5),#rows.job label:nth-child(-n+4){display:none}
-.actions{bottom:7%;font-size:16px;gap:7px}.actions button,footer button{padding:.68em .9em}#reset{bottom:.65%;left:50%;transform:translateX(-50%);padding:.25em .8em}#reset svg{width:18px}
+.actions{bottom:7%;font-size:16px;gap:7px}.actions button,footer button{padding:.68em .9em}
 .final #stage{left:50%;width:min(36svh,85vw);top:22%}.final #finish{top:41%;left:3%;width:94%;text-align:center;transform:none}
 h2{font-size:4svh}h3{font-size:3.5svh}p,#note,footer{font-size:clamp(14px,1.94svh,21px);line-height:1.22;margin:1svh 0}footer{justify-content:center;gap:6px}
 .final .shade{background:#0e0906b0}
 }
-@media(max-height:720px) and (orientation:portrait){main{height:100svh}.final main{overflow-y:auto}.final #finish{padding-bottom:20px}#reset{border:0}.actions{bottom:6%}#rows{top:61%;bottom:15%}nav{top:53%}#shake{font-size:12px}}
+@media(max-height:720px) and (orientation:portrait){main{height:100svh}.final main{overflow-y:auto}.final #finish{padding-bottom:20px}.actions{bottom:6%}#rows{top:61%;bottom:15%}nav{top:53%}#shake{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-height:630px) and (orientation:portrait){.final #stage{top:20%;width:30svh}.final #finish{top:36%}.final p,.final #note{line-height:1.16}.final footer{margin:4px 0}nav{top:53%}.arr{width:32px;height:32px}}
 input.four{background:radial-gradient(circle at calc(33.333% + 3.67px) 50%,#ffe4bb 3px,transparent 4px),radial-gradient(circle at calc(66.666% - 3.67px) 50%,#ffe4bb 3px,transparent 4px),linear-gradient(to right,#ffc67e var(--val),#ffe4bb80 var(--val)) center/95% 2px no-repeat}
@@ -79,12 +79,12 @@ input::-webkit-slider-thumb{-webkit-appearance:none}
 #controls[inert]{pointer-events:none;visibility:hidden}
 #shake:before{content:'';position:absolute;inset:50% 0 auto;height:44px;transform:translateY(-50%)}
 .final main{overflow:hidden}
-.final footer button,.actions button,#reset{min-height:44px;justify-content:center}
+.final footer button,.actions button{min-height:44px;justify-content:center}
 #ball{clip-path:none}
 #ball canvas,#ball #base{clip-path:url(#shell)}
 #intro[inert]{pointer-events:none}
 @media(max-aspect-ratio:11/10){
-main{--bottom:calc(var(--safe) + 94px);--grid:clamp(168px,22dvh,220px);--panel:calc(var(--bottom) + var(--grid) + 52px)}
+main{--bottom:calc(var(--safe) + 73px);--grid:clamp(168px,22dvh,220px);--panel:calc(var(--bottom) + var(--grid) + 52px)}
 #intro{top:calc(var(--top) + 12dvh)}
 h1{font-size:min(8.4vw,7.2dvh)}
 #logo{top:var(--top)}
@@ -96,9 +96,9 @@ nav{top:0;height:44px}
 label{line-height:1.1;gap:0;font-size:clamp(16px,4.4vw,22px);min-width:0}
 input{height:44px}
 output{white-space:nowrap;font-size:clamp(16px,4vw,20px);letter-spacing:-.045em;line-height:1.1}
-.actions{bottom:calc(var(--safe) + 46px);width:92%;justify-content:center}
+.actions{bottom:calc(var(--safe) + 12px);width:92%;justify-content:center}
 .actions button,.final footer button{font-size:16px;padding:9px clamp(10px,3.7vw,24px)}
-#reset{bottom:var(--safe);border:none}
+
 #shake{font-size:clamp(12px,3.6vw,18px)}
 .final #finish{gap:clamp(18px,4.6dvh,46px)}
 .final footer{gap:8px}
@@ -107,8 +107,8 @@ output{white-space:nowrap;font-size:clamp(16px,4vw,20px);letter-spacing:-.045em;
 }
 @media(max-aspect-ratio:11/10) and (max-height:680px){
 main{--bottom:calc(var(--safe) + 50px)}
-#reset{top:calc(-100dvh + var(--panel) + var(--top));left:auto;right:2%;bottom:auto;transform:none;padding:0 3px;gap:3px;letter-spacing:-.04em}
-#logo{left:5%;transform:none}
+
+
 #intro:not([inert]) ~ #stage{pointer-events:none}
 .actions{bottom:var(--safe)}
 }
@@ -117,10 +117,10 @@ main{--bottom:calc(var(--safe) + 50px)}
 #intro{top:15%}h1{font-size:9.2dvh}
 #stage{top:48%;width:min(49vw,100dvh - 88px)}
 #rows{inset:2% max(3%,env(safe-area-inset-left)) 16%;grid-template-columns:26% 26%;align-content:space-around}
-label,output,#reset{font-size:16px;line-height:1;gap:0}
+label,output{font-size:16px;line-height:1;gap:0}
 input{height:clamp(30px,10dvh,44px)}
-.actions,#reset{bottom:var(--safe);font-size:16px}
-.actions button,#reset{padding:6px 10px}
+.actions{bottom:var(--safe);font-size:16px}
+.actions button{padding:6px 10px}
 #shake{width:40%;font-size:12px;height:7%}
 .final #finish{gap:3dvh}
 #paper,#paper.big{width:111dvh}
@@ -142,15 +142,15 @@ input{height:clamp(30px,10dvh,44px)}
 .final #finish{gap:5dvh}
 #stage{width:min(48vw,100dvh - 112px)}
 #rows{bottom:calc(var(--safe) + 44px)}
-#reset{left:max(env(safe-area-inset-left),3%)}
+
 }
 </style><body><main><img id="room" src="assets/room.webp" alt=""><div class="shade"></div>
 <svg width="0" height="0" style="position:absolute"><clipPath id="shell" clipPathUnits="objectBoundingBox"><path transform="scale(.000797448)" d="M271 940 A525 527 0 1 1 981 940 Q991 947 991 959 L1012 1138 C1018 1253 238 1253 239 1138 L260 958 Q260 949 271 940Z"/></clipPath></svg>
 <button id="logo" aria-label="К началу"><img id="brand" alt="Relevant" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTk1IiBoZWlnaHQ9IjUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF8zNDc4XzQ0NjcpIj48cGF0aCBkPSJNLjI2OCAxLjM4OGEuNzM1LjczNSAwIDAxLjczLS43MzVoMTAuOTlhOC4zMTQgOC4zMTQgMCAwMTUuOSAyLjQwNCA4LjM3NiA4LjM3NiAwIDAxMi40ODQgNS44ODRjMCAzLjU1MS0yLjM0NyA2LjQ0NC01LjY5IDcuNzk0bDUuMjcyIDkuODEzYS43MzEuNzMxIDAgMDEtLjY1NSAxLjEyaC00LjAzNmEuNjU3LjY1NyAwIDAxLS42MTUtLjM0N0w5LjUzNSAxNy4wOTRINS4yNzN2OS44NDJhLjc1Ny43NTcgMCAwMS0uNzQzLjczM0guOTk4YS43MjkuNzI5IDAgMDEtLjczLS43MzNWMS4zODh6TTExLjU3IDEyLjk2NWMyLjAzOCAwIDMuODA2LTEuNzc1IDMuODA2LTMuOTM1YTMuODQ0IDMuODQ0IDAgMDAtMS4xNDYtMi42NDggMy44MTUgMy44MTUgMCAwMC0yLjY2LTEuMDk2SDUuMzA1djcuNjhoNi4yNjZ6TTI3LjIyIDEuMzg4YS43MzguNzM4IDAgMDEuNzMzLS43MzZoMTUuNjQ4YS43MjcuNzI3IDAgMDEuNjc1LjQ1NGMuMDM3LjA5LjA1NS4xODUuMDU1LjI4MnYzLjE1N2EuNzM4LjczOCAwIDAxLS40NS42OC43MjcuNzI3IDAgMDEtLjI4LjA1NkgzMi4yMzR2Ni4zMzRoOS40ODRhLjc1Mi43NTIgMCAwMS43My43MzJ2My4yMWEuNzM0LjczNCAwIDAxLS43My43MzJoLTkuNDg0djYuNzQ4aDExLjM4YS43MjguNzI4IDAgMDEuNzMuNzMzdjMuMTY2YS43MzMuNzMzIDAgMDEtLjczLjczMmgtMTUuNjZhLjczLjczIDAgMDEtLjczMy0uNzMyVjEuMzg4ek01MS4yOTMgMS4zODhhLjczNi43MzYgMCAwMS40NS0uNjguNzI3LjcyNyAwIDAxLjI4LS4wNTZoMy41MzhhLjc1OC43NTggMCAwMS43MzIuNzM2djIxLjY1N2g5LjgwNGEuNzI4LjcyOCAwIDAxLjczLjczM3YzLjE1OGEuNzMzLjczMyAwIDAxLS43My43MzJINTIuMDIzYS43MjguNzI4IDAgMDEtLjczLS43MzJWMS4zODh6TTcyLjY2OCAxLjM4OGEuNzM4LjczOCAwIDAxLjQ1LS42OC43MjcuNzI3IDAgMDEuMjgtLjA1NmgxNS42NDhhLjczLjczIDAgMDEuNzMuNzM2djMuMTU3YS43MzcuNzM3IDAgMDEtLjczMy43MzZINzcuNjY1djYuMzM0aDkuNDk3YS43NTMuNzUzIDAgMDEuNzMzLjczMnYzLjIxYS43MzguNzM4IDAgMDEtLjczMy43MzJoLTkuNDk3djYuNzQ4aDExLjM4YS43MzIuNzMyIDAgMDEuNzMuNzMzdjMuMTY2YS43MzcuNzM3IDAgMDEtLjczMi43MzJINzMuMzk4YS43MjguNzI4IDAgMDEtLjczLS43MzJWMS4zODh6TTk0LjgzNyAxLjY1OGEuNjg0LjY4NCAwIDAxLjY1NS0xLjAwNmgzLjkxOGEuNzA3LjcwNyAwIDAxLjY1MS40MThsNy4zODEgMTYuNjA0aC4yNjdsNy4zNzMtMTYuNjA0YS43MS43MSAwIDAxLjY1Ni0uNDI2aDMuOTIxYS42NzguNjc4IDAgMDEuNzM1LjY1My42ODguNjg4IDAgMDEtLjA4Mi4zNTNsLTExLjkxOSAyNS45N2EuNjg0LjY4NCAwIDAxLS42NTIuNDI1aC0uMzg0YS42ODUuNjg1IDAgMDEtLjY1My0uNDI1TDk0LjgzNyAxLjY1OHpNMTQ4LjY2NC45NjNhLjcyOC43MjggMCAwMS43My0uNjk1aC45NjJsMTUuOTgzIDE3LjA1NmguMDRWMS4zODhhLjc1Mi43NTIgMCAwMS4yMTMtLjUyLjcyOC43MjggMCAwMS41MTctLjIxNWgzLjUzOGEuNzYuNzYgMCAwMS43My43MzVWMjcuMzZhLjcyMi43MjIgMCAwMS0uNzMuNjkzaC0uOTI1bC0xNi4wNi0xNy43MTRoLS4wMzh2MTYuNTk2YS43NDguNzQ4IDAgMDEtLjA1NS4yOC43MzQuNzM0IDAgMDEtLjY3NS40NTJoLTMuNWEuNzU2Ljc1NiAwIDAxLS43My0uNzMyVi45NjN6TTE4My4xNTUgNS4yODZoLTUuODgyYS43MjUuNzI1IDAgMDEtLjUxOS0uMjE3Ljc0NS43NDUgMCAwMS0uMjExLS41MjRWMS4zODhhLjczMy43MzMgMCAwMS43My0uNzM2aDE2LjgwMWEuNzMzLjczMyAwIDAxLjczMy43MzZ2My4xNTdhLjczMy43MzMgMCAwMS0uNzMzLjczNWgtNS44ODJ2MjEuNjU4YS43NTUuNzU1IDAgMDEtLjczLjczM2gtMy41NzdhLjc1Ni43NTYgMCAwMS0uNzMtLjczM1Y1LjI4NnoiIGZpbGw9IiNmZmY4ZWMiLz48cGF0aCBkPSJNMTQzLjcwMSAyNi42NjZMMTMxLjg2NS42OTNhLjY1My42NTMgMCAwMC0uNjYtLjQyNmgtLjM4NGEuNjg2LjY4NiAwIDAwLS42NTMuNDI2TDExOC4yMSAyNi42NjZhLjY4LjY4IDAgMDAuNjUzIDEuMDAzaDMuMzQ2YTEuMTU0IDEuMTU0IDAgMDAxLjExNi0uNzczbDcuNTM2LTE2Ljk0MWguMTE1bDcuNjEzIDE2Ljk0Yy4yNjYuNTM2LjUzMy43NzQgMS4xMTQuNzc0aDMuMzUxYS42NzkuNjc5IDAgMDAuNjQ3LTEuMDAzeiIgZmlsbD0iI0VEMkQyNCIvPjxwYXRoIGQ9Ik0xLjAzIDQ2Ljc5Mmw0LjQxMS02LjU0NnY2LjU0NmguODMxdi03Ljc0OWgtLjgxNWwtNC4zOTUgNi40NXYtNi40NUguMjN2Ny43NDloLjh6TTEyLjA5IDQ2Ljc5MlY0My4xNWg0LjM4djMuNjQyaC44MzJ2LTcuNzQ5aC0uODMydjMuMzY5aC00LjM4di0zLjM2OWgtLjgzdjcuNzQ5aC44M3pNMjQuNTI3IDQ2Ljc5MlYzOS43OGgyLjI4NXYtLjczOGgtNS4zODZ2LjczOGgyLjI3djcuMDFoLjgzek0zNC4zNSA0Ni45ODRjMS4yOCAwIDIuMjU0LS40NDkgMy4wMjEtMS4yNTFsLS40MzEtLjU0NWMtLjY1NS43MDUtMS41NSAxLjA3NC0yLjUyNiAxLjA3NC0xLjgyMiAwLTIuOTQtMS4zOTUtMy4wMi0zLjA4aDYuNDU3di0uMjI0YzAtMi4yMy0xLjI5NS00LjEwNy0zLjY0NC00LjEwNy0yLjE0MiAwLTMuNzI1IDEuODEyLTMuNzI1IDQuMDU4IDAgMi4zOSAxLjYxNSA0LjA3NSAzLjg2OCA0LjA3NXptMi42NTQtNC40NmgtNS42MWMuMDYzLTEuMzQ3Ljk3NC0yLjk1MiAyLjc5Ny0yLjk1MiAxLjkzNCAwIDIuNzk3IDEuNjM3IDIuODEzIDIuOTUyek00NS45MTMgNDYuOTg0YzIuMDYyIDAgMy40NTItMS42MDQgMy40NTItNC4wNzUgMC0yLjQ4Ni0xLjM5LTQuMDU4LTMuNDUyLTQuMDU4LTEuMTUgMC0yLjE0Mi42MjUtMi42ODUgMS40MTF2LTEuMjE5aC0uODMxdjEwLjdoLjgzVjQ1LjU0Yy42MjQuODgzIDEuNTk5IDEuNDQ0IDIuNjg2IDEuNDQ0em0tLjE0NC0uNzU0Yy0xLjA3IDAtMi4wOTQtLjY3My0yLjU0MS0xLjQxMXYtMy44MzVjLjQ0Ny0uNzM4IDEuNDctMS4zOCAyLjU0MS0xLjM4IDEuNzI2IDAgMi43MDEgMS40MjggMi43MDEgMy4zMDUgMCAxLjg3Ny0uOTc1IDMuMzIxLTIuNzAxIDMuMzIxek01NC42OTQgNDYuNzkyVjQzLjE1aDQuMzh2My42NDJoLjgzMXYtNy43NDloLS44MzF2My4zNjloLTQuMzh2LTMuMzY5aC0uODN2Ny43NDloLjgzek02OC4zMTMgNDYuOTg0YzEuMjc5IDAgMi4yNTQtLjQ0OSAzLjAyMS0xLjI1MWwtLjQzMS0uNTQ1Yy0uNjU2LjcwNS0xLjU1IDEuMDc0LTIuNTI2IDEuMDc0LTEuODIyIDAtMi45NC0xLjM5NS0zLjAyLTMuMDhoNi40NTd2LS4yMjRjMC0yLjIzLTEuMjk1LTQuMTA3LTMuNjQ0LTQuMTA3LTIuMTQyIDAtMy43MjUgMS44MTItMy43MjUgNC4wNTggMCAyLjM5IDEuNjE1IDQuMDc1IDMuODY4IDQuMDc1em0yLjY1NC00LjQ2aC01LjYxYy4wNjMtMS4zNDcuOTc0LTIuOTUyIDIuNzk2LTIuOTUyIDEuOTM0IDAgMi43OTggMS42MzcgMi44MTQgMi45NTJ6TTc4LjU5NyA0Ni43OTJWMzkuNzhoMi4yODZ2LS43MzhoLTUuMzg3di43MzhoMi4yN3Y3LjAxaC44M3pNOTQuNTU1IDQzLjI5NHYtLjc3aC0zLjgzNnYuNzdoMy44MzZ6TTExMC45OTUgNDYuNzkydi01LjQ1NWMwLTEuNzMyLTEuMjQ2LTIuNDg2LTIuODEzLTIuNDg2LTEuMjc4IDAtMi4xNzMuNDMzLTIuOTczIDEuM2wuNDY0LjU3N2MuNzAzLS44MDMgMS40NTQtMS4xNCAyLjQxMy0xLjE0IDEuMTUxIDAgMi4wNzguNjI2IDIuMDc4IDEuNzgxdjEuNTcyYy0uNjcxLS43NTQtMS41NS0xLjEwNy0yLjYyMS0xLjEwNy0xLjM0MyAwLTIuNzAxLjg4My0yLjcwMSAyLjU2NyAwIDEuNjY5IDEuMzc0IDIuNTgzIDIuNzAxIDIuNTgzIDEuMDcxIDAgMS45MzQtLjM1MyAyLjYyMS0xLjEwN3YuOTE1aC44MzF6bS0zLjE2NC0uNDY1Yy0xLjI3OSAwLTIuMTEtLjgxOS0yLjExLTEuOTEgMC0xLjEwNy44MzEtMS45MjUgMi4xMS0xLjkyNS45MjcgMCAxLjc5LjM3IDIuMzMzIDEuMDc1djEuN2MtLjU0My43MDctMS40MDYgMS4wNi0yLjMzMyAxLjA2ek0xMjEuMDU3IDM5LjA0M2gtNS4wNjd2Ny43NDloLjgzMVYzOS43OGg0LjIzNnYtLjczOHpNMTI4LjU5OCA0Ni45ODRjMS4yNzkgMCAyLjI1NC0uNDQ5IDMuMDIxLTEuMjUxbC0uNDMxLS41NDVjLS42NTUuNzA1LTEuNTUxIDEuMDc0LTIuNTI2IDEuMDc0LTEuODIyIDAtMi45NDEtMS4zOTUtMy4wMi0zLjA4aDYuNDU3di0uMjI0YzAtMi4yMy0xLjI5NS00LjEwNy0zLjY0NC00LjEwNy0yLjE0MiAwLTMuNzI1IDEuODEyLTMuNzI1IDQuMDU4IDAgMi4zOSAxLjYxNSA0LjA3NSAzLjg2OCA0LjA3NXptMi42NTQtNC40NmgtNS42MWMuMDYzLTEuMzQ3Ljk3NS0yLjk1MiAyLjc5Ny0yLjk1MiAxLjkzNCAwIDIuNzk3IDEuNjM3IDIuODEzIDIuOTUyek0xMzcuNDc2IDQ2Ljc5MlY0My4xNWg0LjM3OXYzLjY0MmguODMxdi03Ljc0OWgtLjgzMXYzLjM2OWgtNC4zNzl2LTMuMzY5aC0uODMxdjcuNzQ5aC44MzF6TTE0OS45MTEgNDYuNzkyVjM5Ljc4aDIuMjg2di0uNzM4aC01LjM4NnYuNzM4aDIuMjY5djcuMDFoLjgzMXpNMTU5LjYyMyA0Ni45ODRjMS4zNDMgMCAyLjExLS41MyAyLjczNC0xLjMzMWwtLjU3Ni0uNTE0Yy0uNTU5Ljc3LTEuMjYzIDEuMDkxLTIuMTEgMS4wOTEtMS44MDYgMC0yLjkwOS0xLjQ2LTIuOTA5LTMuMzIgMC0xLjg2MiAxLjEwMy0zLjMwNSAyLjkwOS0zLjMwNS44NDcgMCAxLjU1MS4zMDQgMi4xMSAxLjA3NWwuNTc2LS41MTRjLS42MjQtLjc4Ni0xLjM5MS0xLjMxNS0yLjczNC0xLjMxNS0yLjI2OSAwLTMuNzU2IDEuNzk2LTMuNzU2IDQuMDU4IDAgMi4yNjIgMS40ODcgNC4wNzUgMy43NTYgNC4wNzV6TTE2OC44NDcgNDYuNzkyVjM5Ljc4aDIuMjg2di0uNzM4aC01LjM4N3YuNzM4aDIuMjd2Ny4wMWguODMxek0xNzkuMjc4IDQ2Ljc5MmMxLjM0MiAwIDIuMTc0LS44MDMgMi4xNzQtMi4xMDIgMC0uODY2LS42MDgtMS42ODQtMS4zNzUtMS44OTMuNjM5LS4xOTIgMS4yMzEtLjgzNCAxLjIzMS0xLjc2NSAwLTEuMjM1LS44MzEtMS45ODktMi4wOTQtMS45ODloLTMuOTY0djcuNzQ5aDQuMDI4em0tLjE3Ni0uNzU0aC0zLjAyMXYtMi44NzJoMy4wMjFjLjk3NSAwIDEuNDcxLjcyMiAxLjQ3MSAxLjQ2IDAgLjg4Mi0uNTQ0IDEuNDEyLTEuNDcxIDEuNDEyem0tLjAzMi0zLjYxaC0yLjk4OXYtMi42NDdoMi45ODljLjg3OSAwIDEuMzc1LjUzIDEuMzc1IDEuMzMxIDAgLjczOC0uNDggMS4zMTYtMS4zNzUgMS4zMTZ6TTE4OS41NTYgNDYuOTg0YzIuMjg2IDAgMy43MjQtMS44MTMgMy43MjQtNC4wNzUgMC0yLjI2Mi0xLjQzOC00LjA1OC0zLjcyNC00LjA1OC0yLjI1NCAwLTMuNzA4IDEuNzk2LTMuNzA4IDQuMDU4IDAgMi4yNjIgMS40NTQgNC4wNzUgMy43MDggNC4wNzV6bTAtLjc1NGMtMS43OSAwLTIuODEzLTEuNTg4LTIuODEzLTMuMzIgMC0xLjcxNyAxLjAyMy0zLjMwNSAyLjgxMy0zLjMwNSAxLjgyMiAwIDIuODI5IDEuNTg4IDIuODI5IDMuMzA0IDAgMS43MzMtMS4wMDcgMy4zMjEtMi44MjkgMy4zMjF6IiBmaWxsPSIjZmZmOGVjIi8+PC9nPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDBfMzQ3OF80NDY3Ij48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDE5NXY1MEgweiIvPjwvY2xpcFBhdGg+PC9kZWZzPjwvc3ZnPg=="></button>
 <div id="intro"><h1>Первый настраиваемый<br><em>Новый 2027 год</em></h1><button id="enter" aria-label="Настроить год"><svg viewBox="0 0 24 24"><path d="M12 2V21M5 14L12 21L19 14"/></svg></button></div>
-<div id="stage"><button id="ball" aria-label="Встряхнуть шар"><img id="base" src="assets/base.webp" alt=""><canvas width="1254" height="1254" id="fx"></canvas></button><button id="shake">Встряхнуть</button></div>
+<div id="stage"><button id="ball" aria-label="Поднять снег в шаре"><img id="base" src="assets/base.webp" alt=""><canvas width="1254" height="1254" id="fx"></canvas></button><button id="shake" title="Встряхнуть шар и сбросить настройки" aria-label="Встряхнуть шар и сбросить настройки">Встряхнуть</button></div>
 <section id="controls" inert><nav><button class="arr" aria-label="Предыдущие настройки"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19"/></svg></button><span id="group">Личное</span><button class="arr" aria-label="Следующие настройки"><svg viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></svg></button></nav>
-<div id="rows"></div><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 3v7h7"/></svg>Сбросить</button><div class="actions"><button id="all">Всё и сразу</button><button class="primary" id="make">Моя открытка</button></div></section>
+<div id="rows"></div><div class="actions"><button id="all">Всё и сразу</button><button class="primary" id="make">Моя открытка</button></div></section>
 <section id="finish"><button id="paper" aria-label="Увеличить или уменьшить открытку"><canvas id="post" width="2400" height="1600"></canvas></button><p id="verse" hidden></p><footer><button class="primary" id="save">Сохранить PNG</button><button id="back">Внести правки</button></footer>
 </section>
 <noscript>Откройте HTML в браузере с JavaScript</noscript></main>
@@ -184,7 +184,7 @@ function plinth(p){
  p.fillStyle=g;p.beginPath();p.moveTo(230,950);p.bezierCurveTo(264,1030,993,1030,1025,950);p.lineTo(1030,1240);p.lineTo(221,1240);p.fill()
  p.lineWidth=4;p.strokeStyle='#69401d';for(let y of [930,1118]){p.beginPath();p.moveTo(238,y);p.bezierCurveTo(323,y+120,955,y+120,1019,y);p.stroke();p.save();p.lineWidth=2;p.translate(0,5);p.strokeStyle='#fff2ce';p.stroke();p.restore()}
  for(let x=230;x<1020;x+=5){if(x>425&&x<831)continue;p.fillStyle='#32180538';p.fillRect(x,1010,2,193);p.fillStyle='#fff3d938';p.fillRect(x+2,1010,1,193)}
- p.font='92px F,serif';p.textAlign='center';p.fillStyle='#fff1cd';p.fillText('2027',627,1098);p.fillStyle='#513216';p.fillText('2027',627,1095)
+ p.font='76px F,serif';p.textAlign='center';p.fillStyle='#fff1cd';p.fillText('2027',627,1081);p.fillStyle='#513216';p.fillText('2027',627,1078)
  p.restore()
 }
 const rand=()=>Math.random(),snow=Array.from({length:295},()=>[rand(),rand(),rand()]),pi=Math.PI
@@ -355,13 +355,13 @@ if(i===6||i===1)contact=time
 levels[i]=v;let el=inputs[i];el.value=v;el.style.setProperty('--val',v*100/max(i)+'%');el.nextElementSibling.textContent=data[i][1+v];el.setAttribute('aria-valuetext',data[i][1+v])}
 function reset(v){inputs.forEach((_,i)=>set(i,v?max(i):0));if(!v)a=levels.slice();burst=-10}
 reset(0)
-$('reset').onclick=()=>reset(0);$('all').onclick=()=>reset(2)
+$('all').onclick=()=>reset(2)
 document.querySelectorAll('.arr').forEach(btn=>btn.onclick=()=>{$('group').textContent=$('rows').classList.toggle('job')?'Работа':'Личное'})
 function shake(){
 if(reduced)return;burst=time
 $('stage').animate([{rotate:'0deg'},{rotate:'-7deg',translate:'0 -4%'},{rotate:'6deg',translate:'0 -6%'},{rotate:'-4deg',translate:'0 -4%'},{rotate:'2deg',translate:'0 -1%'},{rotate:'0deg'}],{duration:760,easing:'ease-in-out'})}
 function enter(){scrollTo({top:document.documentElement.scrollHeight,behavior:reduced?'instant':'smooth'})}
-$('ball').onclick=()=>hero?enter():shake();$('shake').onclick=shake;$('enter').onclick=enter
+$('ball').onclick=()=>hero?enter():shake();$('shake').onclick=()=>{reset(0);shake()};$('enter').onclick=enter
 function layout(){
 if(final)return
 let p=cl(scrollY/Math.max(1,document.documentElement.scrollHeight-document.documentElement.clientHeight))
@@ -386,7 +386,7 @@ $('save').focus({preventScroll:true})}
 $('back').onclick=()=>{$('paper').classList.remove('big');final=false;document.body.classList.remove('final');document.documentElement.style.overflow='';scrollTo(0,document.documentElement.scrollHeight);layout();$('make').focus({preventScroll:true})}
 $('logo').onclick=()=>{if(final)$('back').click();scrollTo({top:0,behavior:'smooth'})}
 function tick(now){let dt=Math.min(.07,(now-last)/1000);if(!final&&dt>=.022&&!window.manual){last=now;if(!reduced)time+=dt;draw(dt)}requestAnimationFrame(tick)}
-Promise.all([...Array.from(document.images,im=>im.decode()),document.fonts.load('92px F')]).then(()=>{
+Promise.all([...Array.from(document.images,im=>im.decode()),document.fonts.load('76px F')]).then(()=>{
 let p=scene.getContext('2d');p.save();p.clip(shape);p.drawImage($('base'),0,0);p.restore();plinth(p);prepareLights()
 $('base').style.display='none';layout();ready=true;$('make').disabled=false;draw(0);requestAnimationFrame(tick)}).catch(()=>{$('make').disabled=false;$('make').textContent='Загрузить заново';$('make').onclick=()=>location.reload()})
 function postcard(){
