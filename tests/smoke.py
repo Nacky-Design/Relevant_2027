@@ -25,7 +25,7 @@ with sync_playwright() as pw:
   path=name+'.png';down.value.save_as(path)
   im=Image.open(path);im.load();assert im.size==(2400,1600) and im.format=='PNG'
   print(name,pathlib.Path(path).stat().st_size,p.inner_text('#verse'),flush=True)
-  snap(name);tap('paper');assert p.locator('dialog').is_visible()
+  snap(name);tap('paper');assert p.locator('#reader').is_visible()
   snap(name+'detail');tap('close');tap('back')
  for i in range(8):
   if i==4:p.locator('nav button').last.tap()
