@@ -893,6 +893,11 @@ html:has(#welcome[open]){overflow:hidden}
  #galleryHome img{width:102px}
  #reader{max-height:calc(100dvh - var(--gallery-header) - 8px);margin:var(--gallery-header) auto 0}
 }
+@media(min-aspect-ratio:1101/1000) and (min-height:541px) and (prefers-reduced-motion:no-preference){
+ #controls{transition:none}
+ #controls[inert]{visibility:visible}
+ #stage{will-change:transform}
+}
 </style><body><dialog id="welcome" aria-labelledby="greeting" aria-describedby="steps">
  <div class="story"><div class="frame27" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg></div>
   <div class="village" aria-hidden="true"><div class="drift27"></div><i><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="491" cy="179" r="1.4" opacity="0.5"/><circle cx="201" cy="18" r="0.8" opacity="0.5"/><circle cx="341" cy="64" r="1.4" opacity="0.6"/><circle cx="187" cy="63" r="1" opacity="0.6"/><circle cx="73" cy="163" r="0.8" opacity="0.7"/><circle cx="435" cy="106" r="0.8" opacity="0.8"/><circle cx="450" cy="89" r="0.8" opacity="0.8"/><circle cx="489" cy="64" r="1" opacity="0.7"/><circle cx="345" cy="156" r="1" opacity="0.8"/><circle cx="144" cy="25" r="1.8" opacity="0.5"/><circle cx="38" cy="174" r="0.8" opacity="0.4"/><circle cx="470" cy="38" r="1.4" opacity="0.7"/><circle cx="52" cy="44" r="0.8" opacity="0.6"/><circle cx="154" cy="88" r="1.8" opacity="0.3"/><circle cx="315" cy="112" r="1.8" opacity="0.5"/><circle cx="12" cy="92" r="1" opacity="0.5"/><circle cx="181" cy="123" r="1.4" opacity="0.7"/><circle cx="62" cy="132" r="1" opacity="0.4"/><circle cx="212" cy="125" r="0.8" opacity="0.5"/><circle cx="346" cy="14" r="1.8" opacity="0.5"/><circle cx="117" cy="77" r="1.4" opacity="0.7"/><circle cx="84" cy="76" r="1.8" opacity="0.6"/><circle cx="291" cy="131" r="0.8" opacity="0.7"/><circle cx="23" cy="72" r="1" opacity="0.6"/><circle cx="123" cy="0" r="0.8" opacity="0.5"/><circle cx="194" cy="75" r="0.8" opacity="0.3"/><circle cx="433" cy="105" r="1.8" opacity="0.8"/><circle cx="3" cy="46" r="1.4" opacity="0.8"/><circle cx="14" cy="158" r="1" opacity="0.4"/><circle cx="390" cy="49" r="1.4" opacity="0.6"/><circle cx="64" cy="88" r="0.8" opacity="0.4"/><circle cx="64" cy="20" r="1.4" opacity="0.4"/><circle cx="140" cy="118" r="1.8" opacity="0.3"/><circle cx="238" cy="152" r="1.4" opacity="0.5"/><circle cx="31" cy="168" r="1.8" opacity="0.4"/><circle cx="319" cy="136" r="1.8" opacity="0.4"/><circle cx="447" cy="77" r="1" opacity="0.7"/><circle cx="153" cy="85" r="0.8" opacity="0.4"/><circle cx="127" cy="120" r="0.8" opacity="0.4"/><circle cx="444" cy="81" r="1.4" opacity="0.3"/><circle cx="129" cy="26" r="1.8" opacity="0.3"/><circle cx="383" cy="52" r="1" opacity="0.7"/><circle cx="20" cy="47" r="1.8" opacity="0.3"/><circle cx="454" cy="154" r="0.8" opacity="0.4"/></svg><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="491" cy="179" r="1.4" opacity="0.5"/><circle cx="201" cy="18" r="0.8" opacity="0.5"/><circle cx="341" cy="64" r="1.4" opacity="0.6"/><circle cx="187" cy="63" r="1" opacity="0.6"/><circle cx="73" cy="163" r="0.8" opacity="0.7"/><circle cx="435" cy="106" r="0.8" opacity="0.8"/><circle cx="450" cy="89" r="0.8" opacity="0.8"/><circle cx="489" cy="64" r="1" opacity="0.7"/><circle cx="345" cy="156" r="1" opacity="0.8"/><circle cx="144" cy="25" r="1.8" opacity="0.5"/><circle cx="38" cy="174" r="0.8" opacity="0.4"/><circle cx="470" cy="38" r="1.4" opacity="0.7"/><circle cx="52" cy="44" r="0.8" opacity="0.6"/><circle cx="154" cy="88" r="1.8" opacity="0.3"/><circle cx="315" cy="112" r="1.8" opacity="0.5"/><circle cx="12" cy="92" r="1" opacity="0.5"/><circle cx="181" cy="123" r="1.4" opacity="0.7"/><circle cx="62" cy="132" r="1" opacity="0.4"/><circle cx="212" cy="125" r="0.8" opacity="0.5"/><circle cx="346" cy="14" r="1.8" opacity="0.5"/><circle cx="117" cy="77" r="1.4" opacity="0.7"/><circle cx="84" cy="76" r="1.8" opacity="0.6"/><circle cx="291" cy="131" r="0.8" opacity="0.7"/><circle cx="23" cy="72" r="1" opacity="0.6"/><circle cx="123" cy="0" r="0.8" opacity="0.5"/><circle cx="194" cy="75" r="0.8" opacity="0.3"/><circle cx="433" cy="105" r="1.8" opacity="0.8"/><circle cx="3" cy="46" r="1.4" opacity="0.8"/><circle cx="14" cy="158" r="1" opacity="0.4"/><circle cx="390" cy="49" r="1.4" opacity="0.6"/><circle cx="64" cy="88" r="0.8" opacity="0.4"/><circle cx="64" cy="20" r="1.4" opacity="0.4"/><circle cx="140" cy="118" r="1.8" opacity="0.3"/><circle cx="238" cy="152" r="1.4" opacity="0.5"/><circle cx="31" cy="168" r="1.8" opacity="0.4"/><circle cx="319" cy="136" r="1.8" opacity="0.4"/><circle cx="447" cy="77" r="1" opacity="0.7"/><circle cx="153" cy="85" r="0.8" opacity="0.4"/><circle cx="127" cy="120" r="0.8" opacity="0.4"/><circle cx="444" cy="81" r="1.4" opacity="0.3"/><circle cx="129" cy="26" r="1.8" opacity="0.3"/><circle cx="383" cy="52" r="1" opacity="0.7"/><circle cx="20" cy="47" r="1.8" opacity="0.3"/><circle cx="454" cy="154" r="0.8" opacity="0.4"/></svg></i><i><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="287" cy="138" r="1" opacity="0.3"/><circle cx="454" cy="93" r="1.4" opacity="0.8"/><circle cx="514" cy="53" r="1.8" opacity="0.8"/><circle cx="195" cy="41" r="0.8" opacity="0.5"/><circle cx="246" cy="133" r="1" opacity="0.8"/><circle cx="329" cy="97" r="1.8" opacity="0.5"/><circle cx="67" cy="62" r="0.8" opacity="0.7"/><circle cx="49" cy="178" r="1" opacity="0.3"/><circle cx="501" cy="139" r="0.8" opacity="0.6"/><circle cx="106" cy="168" r="1" opacity="0.5"/><circle cx="497" cy="179" r="1.4" opacity="0.8"/><circle cx="391" cy="86" r="0.8" opacity="0.6"/><circle cx="353" cy="92" r="1.8" opacity="0.5"/><circle cx="499" cy="48" r="1" opacity="0.7"/><circle cx="245" cy="57" r="1.4" opacity="0.3"/><circle cx="315" cy="177" r="1.4" opacity="0.8"/><circle cx="168" cy="103" r="1.8" opacity="0.5"/><circle cx="430" cy="67" r="0.8" opacity="0.4"/><circle cx="112" cy="134" r="1.8" opacity="0.7"/><circle cx="42" cy="14" r="1.8" opacity="0.4"/><circle cx="269" cy="25" r="0.8" opacity="0.4"/><circle cx="250" cy="76" r="1.8" opacity="0.7"/><circle cx="264" cy="70" r="0.8" opacity="0.4"/><circle cx="57" cy="116" r="0.8" opacity="0.3"/><circle cx="250" cy="138" r="1.4" opacity="0.8"/><circle cx="153" cy="28" r="0.8" opacity="0.8"/><circle cx="233" cy="6" r="1.4" opacity="0.6"/><circle cx="347" cy="0" r="1.8" opacity="0.8"/><circle cx="87" cy="136" r="0.8" opacity="0.5"/><circle cx="288" cy="172" r="0.8" opacity="0.3"/><circle cx="182" cy="156" r="1" opacity="0.4"/><circle cx="19" cy="143" r="1.4" opacity="0.6"/><circle cx="46" cy="95" r="0.8" opacity="0.6"/><circle cx="154" cy="84" r="1.8" opacity="0.5"/><circle cx="287" cy="51" r="1.4" opacity="0.5"/><circle cx="197" cy="105" r="1.8" opacity="0.7"/><circle cx="138" cy="16" r="1.8" opacity="0.8"/><circle cx="445" cy="100" r="1.8" opacity="0.5"/><circle cx="445" cy="111" r="1" opacity="0.3"/><circle cx="126" cy="35" r="1.8" opacity="0.4"/><circle cx="145" cy="72" r="1.8" opacity="0.7"/><circle cx="398" cy="84" r="1" opacity="0.5"/><circle cx="342" cy="23" r="0.8" opacity="0.3"/><circle cx="506" cy="42" r="1.8" opacity="0.3"/></svg><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="287" cy="138" r="1" opacity="0.3"/><circle cx="454" cy="93" r="1.4" opacity="0.8"/><circle cx="514" cy="53" r="1.8" opacity="0.8"/><circle cx="195" cy="41" r="0.8" opacity="0.5"/><circle cx="246" cy="133" r="1" opacity="0.8"/><circle cx="329" cy="97" r="1.8" opacity="0.5"/><circle cx="67" cy="62" r="0.8" opacity="0.7"/><circle cx="49" cy="178" r="1" opacity="0.3"/><circle cx="501" cy="139" r="0.8" opacity="0.6"/><circle cx="106" cy="168" r="1" opacity="0.5"/><circle cx="497" cy="179" r="1.4" opacity="0.8"/><circle cx="391" cy="86" r="0.8" opacity="0.6"/><circle cx="353" cy="92" r="1.8" opacity="0.5"/><circle cx="499" cy="48" r="1" opacity="0.7"/><circle cx="245" cy="57" r="1.4" opacity="0.3"/><circle cx="315" cy="177" r="1.4" opacity="0.8"/><circle cx="168" cy="103" r="1.8" opacity="0.5"/><circle cx="430" cy="67" r="0.8" opacity="0.4"/><circle cx="112" cy="134" r="1.8" opacity="0.7"/><circle cx="42" cy="14" r="1.8" opacity="0.4"/><circle cx="269" cy="25" r="0.8" opacity="0.4"/><circle cx="250" cy="76" r="1.8" opacity="0.7"/><circle cx="264" cy="70" r="0.8" opacity="0.4"/><circle cx="57" cy="116" r="0.8" opacity="0.3"/><circle cx="250" cy="138" r="1.4" opacity="0.8"/><circle cx="153" cy="28" r="0.8" opacity="0.8"/><circle cx="233" cy="6" r="1.4" opacity="0.6"/><circle cx="347" cy="0" r="1.8" opacity="0.8"/><circle cx="87" cy="136" r="0.8" opacity="0.5"/><circle cx="288" cy="172" r="0.8" opacity="0.3"/><circle cx="182" cy="156" r="1" opacity="0.4"/><circle cx="19" cy="143" r="1.4" opacity="0.6"/><circle cx="46" cy="95" r="0.8" opacity="0.6"/><circle cx="154" cy="84" r="1.8" opacity="0.5"/><circle cx="287" cy="51" r="1.4" opacity="0.5"/><circle cx="197" cy="105" r="1.8" opacity="0.7"/><circle cx="138" cy="16" r="1.8" opacity="0.8"/><circle cx="445" cy="100" r="1.8" opacity="0.5"/><circle cx="445" cy="111" r="1" opacity="0.3"/><circle cx="126" cy="35" r="1.8" opacity="0.4"/><circle cx="145" cy="72" r="1.8" opacity="0.7"/><circle cx="398" cy="84" r="1" opacity="0.5"/><circle cx="342" cy="23" r="0.8" opacity="0.3"/><circle cx="506" cy="42" r="1.8" opacity="0.3"/></svg></i><span></span></div>
@@ -1319,20 +1324,56 @@ $('ball').onclick=()=>hero?enter():shake();$('shake').onclick=()=>{
  }
  showStart=null;reset(0);shake()
 };$('enter').onclick=enter
+// Desktop scroll keeps native snapping. Smooth only the scene, including large wheel steps.
+const desktopScene=matchMedia('(min-aspect-ratio:1101/1000) and (min-height:541px) and (prefers-reduced-motion:no-preference)')
+let progress=0, velocity=0, frame=0, previousTime=0
+function scrollFraction(){
+ return cl(scrollY/Math.max(1,document.documentElement.scrollHeight-document.documentElement.clientHeight))
+}
 function layout(){
-if(final)return
-let p=cl(scrollY/Math.max(1,document.documentElement.scrollHeight-document.documentElement.clientHeight))
-if(hero&&p>=.55&&!reduced)$('ball').classList.add('glint')
+ cancelAnimationFrame(frame);frame=0;velocity=0
+ if(final)return
+ progress=scrollFraction()
+ paintScene(progress)
+}
+function animateScene(now){
+ frame=0
+ if(final||!desktopScene.matches)return layout()
+ const target=scrollFraction()
+ // Critically damped motion. Limit travel after a dropped frame.
+ const dt=Math.min(Math.abs(progress-target) < .16 ? .055 : .032,Math.max(0,(now-previousTime)/1000))
+ previousTime=now
+ const decay=Math.exp(-12*dt),delta=progress-target,rate=velocity+12*delta
+ progress=cl(target+(delta+rate*dt)*decay)
+ velocity=(velocity-12*rate*dt)*decay
+ if(Math.abs(progress-target)<.0005&&Math.abs(velocity)<.01){
+  progress=target;velocity=0
+ }else frame=requestAnimationFrame(animateScene)
+ paintScene(progress)
+}
+function followScroll(){
+ if(final||!desktopScene.matches)return layout()
+ if(!frame){previousTime=performance.now();frame=requestAnimationFrame(animateScene)}
+}
+desktopScene.addEventListener('change',layout)
+let sceneTravel=0
+function paintScene(p){
+if(!reduced&&(desktopScene.matches?p>=.97:hero&&p>=.55))$('ball').classList.add('glint')
  if(p<.1)$('ball').classList.remove('glint')
  hero=p<.55;let stage=$('stage');stage.style.transition='none'
-$('table19').style.top=(stage.offsetTop+stage.offsetWidth*.258)+'px'
+if(!desktopScene.matches||!frame||!sceneTravel){
+ const top=stage.offsetTop,width=stage.offsetWidth
+ sceneTravel=$('enter').getBoundingClientRect().bottom+innerHeight*.035-top+width*.48*1.45
+ $('table19').style.top=(top+width*.258)+'px'
+}
 $('table19').style.opacity=cl((p-.6)*2.5)
-let scale=1+.45*(1-p),dy=$('enter').getBoundingClientRect().bottom+innerHeight*.035-stage.offsetTop+stage.offsetWidth*.48*1.45
+let scale=1+.45*(1-p),dy=sceneTravel
 stage.style.transform='translate(-50%,-50%) translateY('+dy*(1-p)+'px) scale('+scale+')'
 $('intro').style.opacity=cl(1-p*2.2);$('intro').inert=!hero
-$('controls').style.opacity=cl(2.6*p-1.6);$('controls').inert=p<.75;$('shake').hidden=hero
+const fade=cl(2.6*p-1.6)
+$('controls').style.opacity=desktopScene.matches?fade*fade*(3-2*fade):fade;$('controls').inert=p<.75;$('shake').hidden=hero
 }
-window.onscroll=window.onresize=layout
+window.onscroll=followScroll;window.onresize=layout
 window.addEventListener('orientationchange',()=>{const wasEditing=!hero;setTimeout(()=>{if(wasEditing&&!final)scrollTo(0,document.documentElement.scrollHeight);layout()},380)})
 layout()
 $('make').onclick=()=>{
