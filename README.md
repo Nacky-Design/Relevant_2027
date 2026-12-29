@@ -48,6 +48,7 @@ python3 tests/radio.py http://127.0.0.1:8080/ --mobile
 python3 tests/radio.py http://127.0.0.1:8080/
 python3 tests/smoke.py http://127.0.0.1:8080/
 python3 tests/matrix.py http://127.0.0.1:8080/
+python3 tests/layout.py http://127.0.0.1:8080/
 python3 tests/share.py http://127.0.0.1:8080/
 ```
 
