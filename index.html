@@ -709,6 +709,53 @@ html:has(#welcome[open]){overflow:hidden}
 @media(orientation:portrait) and (max-height:540px){
  .final #finish{grid-template-rows:minmax(0,1fr) auto auto auto}
 }
+#survey .pageTurns{flex:none;position:absolute;top:var(--pageY,50%);transform:translateY(-50%);z-index:2}
+#survey #sBody{padding-inline:15vw}
+#survey #popular{grid-template-columns:minmax(0,1fr) min(36vw,100dvh - 267px) minmax(0,1fr);column-gap:1.1vw}
+#survey #popular strong{font-size:clamp(16px,1.33vw,25px)}
+#survey #popular em{font-size:clamp(23px,2.1vw,42px)}
+#survey #breakdown{gap:4vw}
+#survey #sFoot{padding:0;min-height:0}
+#survey #compare:not([hidden]){margin:8px auto max(14px,env(safe-area-inset-bottom))}
+#survey #sBody{padding-bottom:12px}
+#survey #sHead{min-height:66px}
+#survey[data-view=globe] #goStats svg,#survey[data-view=stats] #leave svg{transform:rotate(180deg)}
+@media(max-width:960px),(max-aspect-ratio:11/10),(max-height:540px){
+ #survey #sBody{padding-inline:var(--edge);padding-bottom:4px}
+ #survey .pageTurns{position:static;transform:none;padding-block:4px max(8px,env(safe-area-inset-bottom))}
+ #survey .pageTurns button{display:flex;align-items:center;gap:6px;width:auto;font-size:clamp(14px,3.55vw,18px)}
+ #survey[data-view=globe] #leave,#survey[data-view=stats] #showGlobe{flex-direction:row-reverse}
+ #survey .pageTurns svg{width:clamp(28px,8vw,40px)}
+ #survey #sHead{min-height:54px;padding-block:max(4px,env(safe-area-inset-top)) 4px}
+ #survey #compare:not([hidden]){margin:0}
+ #survey #popular{grid-template-columns:1fr min(42vw,100dvh - 245px) 1fr;column-gap:1.5vw}
+}
+@media(max-aspect-ratio:11/10){
+ #survey #popular{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw}
+ #survey #popular strong{font-size:clamp(14px,3.55vw,20px)}
+ #survey #popular em{font-size:clamp(17px,4.75vw,28px)}
+}
+@media(max-width:370px){
+ #survey .pageTurns button{font-size:13px;gap:4px}
+ #survey #popular strong{font-size:13px}
+ #survey #compare{font-size:13px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #survey #popular{grid-template-columns:1fr 53dvh 1fr}
+ #survey .pageTurns{padding-block:0 env(safe-area-inset-bottom)}
+ #survey .pageTurns button{font-size:15px}
+ #survey #sHead{min-height:46px}
+}
+#survey #sFoot:empty{display:none}
+@media (min-width:961px) and (max-width:1150px) and (min-aspect-ratio:1101/1000) and (min-height:541px){
+ #survey #popular{grid-template-columns:minmax(0,1fr) 32vw minmax(0,1fr)}
+ #survey #popular strong,#survey #popular span{font-size:14px}
+ #survey #popular em{font-size:20px}
+ .pageTurns button{font-size:14px}
+}
+@media(max-width:370px){
+ #survey #popular>div:not(#globe13)>div{margin-bottom:4px}
+}
 </style><body><dialog id="welcome" aria-labelledby="greeting" aria-describedby="steps">
  <div class="story"><div class="frame27" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg></div>
   <div class="village" aria-hidden="true"><div class="drift27"></div><i><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="491" cy="179" r="1.4" opacity="0.5"/><circle cx="201" cy="18" r="0.8" opacity="0.5"/><circle cx="341" cy="64" r="1.4" opacity="0.6"/><circle cx="187" cy="63" r="1" opacity="0.6"/><circle cx="73" cy="163" r="0.8" opacity="0.7"/><circle cx="435" cy="106" r="0.8" opacity="0.8"/><circle cx="450" cy="89" r="0.8" opacity="0.8"/><circle cx="489" cy="64" r="1" opacity="0.7"/><circle cx="345" cy="156" r="1" opacity="0.8"/><circle cx="144" cy="25" r="1.8" opacity="0.5"/><circle cx="38" cy="174" r="0.8" opacity="0.4"/><circle cx="470" cy="38" r="1.4" opacity="0.7"/><circle cx="52" cy="44" r="0.8" opacity="0.6"/><circle cx="154" cy="88" r="1.8" opacity="0.3"/><circle cx="315" cy="112" r="1.8" opacity="0.5"/><circle cx="12" cy="92" r="1" opacity="0.5"/><circle cx="181" cy="123" r="1.4" opacity="0.7"/><circle cx="62" cy="132" r="1" opacity="0.4"/><circle cx="212" cy="125" r="0.8" opacity="0.5"/><circle cx="346" cy="14" r="1.8" opacity="0.5"/><circle cx="117" cy="77" r="1.4" opacity="0.7"/><circle cx="84" cy="76" r="1.8" opacity="0.6"/><circle cx="291" cy="131" r="0.8" opacity="0.7"/><circle cx="23" cy="72" r="1" opacity="0.6"/><circle cx="123" cy="0" r="0.8" opacity="0.5"/><circle cx="194" cy="75" r="0.8" opacity="0.3"/><circle cx="433" cy="105" r="1.8" opacity="0.8"/><circle cx="3" cy="46" r="1.4" opacity="0.8"/><circle cx="14" cy="158" r="1" opacity="0.4"/><circle cx="390" cy="49" r="1.4" opacity="0.6"/><circle cx="64" cy="88" r="0.8" opacity="0.4"/><circle cx="64" cy="20" r="1.4" opacity="0.4"/><circle cx="140" cy="118" r="1.8" opacity="0.3"/><circle cx="238" cy="152" r="1.4" opacity="0.5"/><circle cx="31" cy="168" r="1.8" opacity="0.4"/><circle cx="319" cy="136" r="1.8" opacity="0.4"/><circle cx="447" cy="77" r="1" opacity="0.7"/><circle cx="153" cy="85" r="0.8" opacity="0.4"/><circle cx="127" cy="120" r="0.8" opacity="0.4"/><circle cx="444" cy="81" r="1.4" opacity="0.3"/><circle cx="129" cy="26" r="1.8" opacity="0.3"/><circle cx="383" cy="52" r="1" opacity="0.7"/><circle cx="20" cy="47" r="1.8" opacity="0.3"/><circle cx="454" cy="154" r="0.8" opacity="0.4"/></svg><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="491" cy="179" r="1.4" opacity="0.5"/><circle cx="201" cy="18" r="0.8" opacity="0.5"/><circle cx="341" cy="64" r="1.4" opacity="0.6"/><circle cx="187" cy="63" r="1" opacity="0.6"/><circle cx="73" cy="163" r="0.8" opacity="0.7"/><circle cx="435" cy="106" r="0.8" opacity="0.8"/><circle cx="450" cy="89" r="0.8" opacity="0.8"/><circle cx="489" cy="64" r="1" opacity="0.7"/><circle cx="345" cy="156" r="1" opacity="0.8"/><circle cx="144" cy="25" r="1.8" opacity="0.5"/><circle cx="38" cy="174" r="0.8" opacity="0.4"/><circle cx="470" cy="38" r="1.4" opacity="0.7"/><circle cx="52" cy="44" r="0.8" opacity="0.6"/><circle cx="154" cy="88" r="1.8" opacity="0.3"/><circle cx="315" cy="112" r="1.8" opacity="0.5"/><circle cx="12" cy="92" r="1" opacity="0.5"/><circle cx="181" cy="123" r="1.4" opacity="0.7"/><circle cx="62" cy="132" r="1" opacity="0.4"/><circle cx="212" cy="125" r="0.8" opacity="0.5"/><circle cx="346" cy="14" r="1.8" opacity="0.5"/><circle cx="117" cy="77" r="1.4" opacity="0.7"/><circle cx="84" cy="76" r="1.8" opacity="0.6"/><circle cx="291" cy="131" r="0.8" opacity="0.7"/><circle cx="23" cy="72" r="1" opacity="0.6"/><circle cx="123" cy="0" r="0.8" opacity="0.5"/><circle cx="194" cy="75" r="0.8" opacity="0.3"/><circle cx="433" cy="105" r="1.8" opacity="0.8"/><circle cx="3" cy="46" r="1.4" opacity="0.8"/><circle cx="14" cy="158" r="1" opacity="0.4"/><circle cx="390" cy="49" r="1.4" opacity="0.6"/><circle cx="64" cy="88" r="0.8" opacity="0.4"/><circle cx="64" cy="20" r="1.4" opacity="0.4"/><circle cx="140" cy="118" r="1.8" opacity="0.3"/><circle cx="238" cy="152" r="1.4" opacity="0.5"/><circle cx="31" cy="168" r="1.8" opacity="0.4"/><circle cx="319" cy="136" r="1.8" opacity="0.4"/><circle cx="447" cy="77" r="1" opacity="0.7"/><circle cx="153" cy="85" r="0.8" opacity="0.4"/><circle cx="127" cy="120" r="0.8" opacity="0.4"/><circle cx="444" cy="81" r="1.4" opacity="0.3"/><circle cx="129" cy="26" r="1.8" opacity="0.3"/><circle cx="383" cy="52" r="1" opacity="0.7"/><circle cx="20" cy="47" r="1.8" opacity="0.3"/><circle cx="454" cy="154" r="0.8" opacity="0.4"/></svg></i><i><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="287" cy="138" r="1" opacity="0.3"/><circle cx="454" cy="93" r="1.4" opacity="0.8"/><circle cx="514" cy="53" r="1.8" opacity="0.8"/><circle cx="195" cy="41" r="0.8" opacity="0.5"/><circle cx="246" cy="133" r="1" opacity="0.8"/><circle cx="329" cy="97" r="1.8" opacity="0.5"/><circle cx="67" cy="62" r="0.8" opacity="0.7"/><circle cx="49" cy="178" r="1" opacity="0.3"/><circle cx="501" cy="139" r="0.8" opacity="0.6"/><circle cx="106" cy="168" r="1" opacity="0.5"/><circle cx="497" cy="179" r="1.4" opacity="0.8"/><circle cx="391" cy="86" r="0.8" opacity="0.6"/><circle cx="353" cy="92" r="1.8" opacity="0.5"/><circle cx="499" cy="48" r="1" opacity="0.7"/><circle cx="245" cy="57" r="1.4" opacity="0.3"/><circle cx="315" cy="177" r="1.4" opacity="0.8"/><circle cx="168" cy="103" r="1.8" opacity="0.5"/><circle cx="430" cy="67" r="0.8" opacity="0.4"/><circle cx="112" cy="134" r="1.8" opacity="0.7"/><circle cx="42" cy="14" r="1.8" opacity="0.4"/><circle cx="269" cy="25" r="0.8" opacity="0.4"/><circle cx="250" cy="76" r="1.8" opacity="0.7"/><circle cx="264" cy="70" r="0.8" opacity="0.4"/><circle cx="57" cy="116" r="0.8" opacity="0.3"/><circle cx="250" cy="138" r="1.4" opacity="0.8"/><circle cx="153" cy="28" r="0.8" opacity="0.8"/><circle cx="233" cy="6" r="1.4" opacity="0.6"/><circle cx="347" cy="0" r="1.8" opacity="0.8"/><circle cx="87" cy="136" r="0.8" opacity="0.5"/><circle cx="288" cy="172" r="0.8" opacity="0.3"/><circle cx="182" cy="156" r="1" opacity="0.4"/><circle cx="19" cy="143" r="1.4" opacity="0.6"/><circle cx="46" cy="95" r="0.8" opacity="0.6"/><circle cx="154" cy="84" r="1.8" opacity="0.5"/><circle cx="287" cy="51" r="1.4" opacity="0.5"/><circle cx="197" cy="105" r="1.8" opacity="0.7"/><circle cx="138" cy="16" r="1.8" opacity="0.8"/><circle cx="445" cy="100" r="1.8" opacity="0.5"/><circle cx="445" cy="111" r="1" opacity="0.3"/><circle cx="126" cy="35" r="1.8" opacity="0.4"/><circle cx="145" cy="72" r="1.8" opacity="0.7"/><circle cx="398" cy="84" r="1" opacity="0.5"/><circle cx="342" cy="23" r="0.8" opacity="0.3"/><circle cx="506" cy="42" r="1.8" opacity="0.3"/></svg><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="287" cy="138" r="1" opacity="0.3"/><circle cx="454" cy="93" r="1.4" opacity="0.8"/><circle cx="514" cy="53" r="1.8" opacity="0.8"/><circle cx="195" cy="41" r="0.8" opacity="0.5"/><circle cx="246" cy="133" r="1" opacity="0.8"/><circle cx="329" cy="97" r="1.8" opacity="0.5"/><circle cx="67" cy="62" r="0.8" opacity="0.7"/><circle cx="49" cy="178" r="1" opacity="0.3"/><circle cx="501" cy="139" r="0.8" opacity="0.6"/><circle cx="106" cy="168" r="1" opacity="0.5"/><circle cx="497" cy="179" r="1.4" opacity="0.8"/><circle cx="391" cy="86" r="0.8" opacity="0.6"/><circle cx="353" cy="92" r="1.8" opacity="0.5"/><circle cx="499" cy="48" r="1" opacity="0.7"/><circle cx="245" cy="57" r="1.4" opacity="0.3"/><circle cx="315" cy="177" r="1.4" opacity="0.8"/><circle cx="168" cy="103" r="1.8" opacity="0.5"/><circle cx="430" cy="67" r="0.8" opacity="0.4"/><circle cx="112" cy="134" r="1.8" opacity="0.7"/><circle cx="42" cy="14" r="1.8" opacity="0.4"/><circle cx="269" cy="25" r="0.8" opacity="0.4"/><circle cx="250" cy="76" r="1.8" opacity="0.7"/><circle cx="264" cy="70" r="0.8" opacity="0.4"/><circle cx="57" cy="116" r="0.8" opacity="0.3"/><circle cx="250" cy="138" r="1.4" opacity="0.8"/><circle cx="153" cy="28" r="0.8" opacity="0.8"/><circle cx="233" cy="6" r="1.4" opacity="0.6"/><circle cx="347" cy="0" r="1.8" opacity="0.8"/><circle cx="87" cy="136" r="0.8" opacity="0.5"/><circle cx="288" cy="172" r="0.8" opacity="0.3"/><circle cx="182" cy="156" r="1" opacity="0.4"/><circle cx="19" cy="143" r="1.4" opacity="0.6"/><circle cx="46" cy="95" r="0.8" opacity="0.6"/><circle cx="154" cy="84" r="1.8" opacity="0.5"/><circle cx="287" cy="51" r="1.4" opacity="0.5"/><circle cx="197" cy="105" r="1.8" opacity="0.7"/><circle cx="138" cy="16" r="1.8" opacity="0.8"/><circle cx="445" cy="100" r="1.8" opacity="0.5"/><circle cx="445" cy="111" r="1" opacity="0.3"/><circle cx="126" cy="35" r="1.8" opacity="0.4"/><circle cx="145" cy="72" r="1.8" opacity="0.7"/><circle cx="398" cy="84" r="1" opacity="0.5"/><circle cx="342" cy="23" r="0.8" opacity="0.3"/><circle cx="506" cy="42" r="1.8" opacity="0.3"/></svg></i><span></span></div>
@@ -749,7 +796,7 @@ document.getElementById('welcome').showModal()
 <small id="notice14" role="status"></small>
 <div id="playlist14"></div></section></aside>
 <dialog id="survey" aria-labelledby="heading13">
-<div id="sHead"><button id="leave" class="surveyBtn"></button></div>
+<div id="sHead"></div>
 <div id="sBody">
 <h2 id="heading13" tabindex="-1"></h2>
 <div id="numbers">
@@ -762,7 +809,8 @@ document.getElementById('welcome').showModal()
 <div id="votesL"></div><div id="votesR"></div>
 </div>
 </div>
-<div id="sFoot"><button id="goStats" class="surveyBtn">К статистике</button><button id="compare" class="surveyBtn primary"></button><button id="showGlobe" class="surveyBtn primary">Показать народный шар</button></div>
+<div id="sFoot"><button id="compare" class="surveyBtn primary"></button></div>
+<div class="pageTurns" id="surveyTurns" role="group" aria-label="Перелистнуть"><button id="goStats"></button><button id="leave"></button><button id="showGlobe"></button></div>
 </dialog>
 
 <img hidden id="sprite" src="assets/sprite.webp">
@@ -1306,18 +1354,34 @@ function renderStats(){
 }
 const survey=$('survey')
 function matches23(){return winners.filter((v,i)=>v===mine[i]).length}
+// Reuse the postcard arrows and keep the same click targets through the whole gallery.
+for(const [id,label] of [['goStats','Статистика шаров'],['showGlobe','Народный шар'],['leave','Моя открытка']]){
+ const caption=document.createElement('span')
+ caption.textContent=label
+ $(id).append($('direct13').querySelector('svg').cloneNode(true),caption)
+}
+const narrowGallery=matchMedia('(max-width:960px),(max-aspect-ratio:11/10),(max-height:540px)')
+function alignGallery(){
+ if(!survey.open)return
+ const slot=$(narrowGallery.matches?'sHead':'sFoot')
+ if($('compare').parentNode!==slot)slot.append($('compare'))
+ const arrows=document.querySelector('#finish .pageTurns')
+ survey.style.setProperty('--pageY',fromCard?(arrows.offsetTop+arrows.offsetHeight/2)+'px':'50%')
+}
+window.addEventListener('resize',alignGallery)
 function open13(page){
  if(!ready)return
  hideRadio()
  if(!survey.open){
   fromCard=final
-  $('leave').textContent=final?'← К открытке':hero?'← К началу':'← К настройкам'
   showWithRadio(survey)
   document.documentElement.style.overflow='hidden'
  }
- if(fromCard)$('leave').textContent=page==='stats'?'← К открытке':'К открытке →'
+
  mode13=page;const stats=page==='stats',own=page==='mine'
  survey.dataset.view=stats?'stats':'globe'
+ $('leave').querySelector('span').textContent=fromCard?'Моя открытка':hero?'К началу':'К настройкам'
+ alignGallery()
  $('heading13').innerHTML=stats?'Чего мы хотим <em>в 2027-м?</em>':own?'Ваш <em>шар</em>':'Народный <em>шар</em>'
  $('compare').hidden=stats||!(fromCard&&mine)
  $('compare').textContent=own?'Показать народный':'Сравнить с моим'

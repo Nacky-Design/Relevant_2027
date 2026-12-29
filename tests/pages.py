@@ -19,7 +19,20 @@ with sync_playwright() as pw:
  def at(page):
   p.wait_for_function("!pageTurning && (survey.open ? mode13 : 'card') === '"+page+"'")
   assert p.evaluate("pngURL") == url
+  controls=p.locator(('#finish' if page=='card' else '#survey')+' .pageTurns button:visible')
+  expected={'card':['Народный шар','Статистика шаров'],'stats':['Моя открытка','Народный шар'],'popular':['Статистика шаров','Моя открытка']}
+  assert controls.all_inner_texts()==expected.get(page,expected['popular'])
+  assert controls.evaluate_all("""buttons=>buttons.every(b=>{
+   const r=b.getBoundingClientRect()
+   return r.left>=0 && r.top>=0 && r.right<=innerWidth+1 && r.bottom<=innerHeight+1 && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+  })""")
   print(page,flush=True)
+ go('#statsLink');at('stats')
+ go('#showGlobe');at('popular')
+ go('#leave');at('card')
+ go('#direct13');at('popular')
+ go('#goStats');at('stats')
+ go('#leave');at('card')
  go('#direct13');at('popular')
  go('#compare');at('mine')
  go('#leave');at('card')
