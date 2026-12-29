@@ -12,6 +12,9 @@ with sync_playwright() as pw:
  p.wait_for_function('ready')
  go=p.tap if mobile else p.click
  go('#beginYear')
+ p.wait_for_timeout(320)
+ assert p.evaluate('hero && scrollY===0 && sound.paused')
+ go('#enter')
  p.wait_for_function("!$('controls').inert && scrollY>=innerHeight-1")
  go('#all');go('#make')
  p.wait_for_function('!!pngURL')

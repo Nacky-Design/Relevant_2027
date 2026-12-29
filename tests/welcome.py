@@ -23,6 +23,9 @@ with sync_playwright() as w:
   check()
   print(width,'ok')
  tap('beginYear')
+ p.wait_for_timeout(320)
+ assert p.evaluate('hero && scrollY===0 && sound.paused')
+ tap('enter')
  p.wait_for_function("!$('controls').inert && sound.currentTime>0")
  tap('all')
  def help_test():

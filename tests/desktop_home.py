@@ -7,6 +7,9 @@ with sync_playwright() as w:
  p.goto(sys.argv[1])
  p.wait_for_function('ready')
  p.click('#beginYear')
+ p.wait_for_timeout(320)
+ assert p.evaluate('hero && scrollY===0 && sound.paused')
+ p.click('#enter')
  p.wait_for_function("!$('controls').inert")
  for link in ['statsLink','direct13',None]:
   p.click('#make')

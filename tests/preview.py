@@ -4,7 +4,7 @@ from aiohttp import web
 site=Path(__file__).resolve().parents[1]
 app=web.Application()
 async def index(request):
- return web.FileResponse(site/'index.html')
+ return web.Response(content_type='text/html',text=(site/'index.html').read_text().replace('<script>', '<script>window.previewOnly=true;',1))
 app.router.add_get('/',index)
 for folder in ('assets','audio'):
  app.router.add_static('/'+folder+'/',site/folder)

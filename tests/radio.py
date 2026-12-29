@@ -46,7 +46,7 @@ with sync_playwright() as w:
  p.wait_for_function("track===5")
  playing()
  go("hideDeck");go("logo");p.wait_for_function("hero");go("total13");go('showGlobe')
- assert p.evaluate("winners.join('')==='22213122' && rows13.length===1247")
+ assert p.evaluate("winners.join('')==='22213122' && totalCount===253")
  go("radioToggle")
  original=p.evaluate("track")
  go("next");playing();assert p.evaluate("track")==(original+1)%6
@@ -56,7 +56,7 @@ with sync_playwright() as w:
  go("hideDeck");go("leave");go('enter');p.wait_for_function("!$('controls').inert")
  go('all');go('make');p.wait_for_function('!!pngURL')
  status()
- assert p.evaluate("rows13.length===1248 && !sound.paused")
+ assert p.evaluate("totalCount===254 && !sound.paused")
  with p.expect_download() as dl:go('save')
  print(dl.value.suggested_filename)
  go('radioToggle');go('play')
