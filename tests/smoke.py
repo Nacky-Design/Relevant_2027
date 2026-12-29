@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  def snap(name):
   if '--shots' in sys.argv:p.screenshot(path=name+'.jpg',scale='css',quality=92)
  def tap(id):p.tap('#'+id)
- p.wait_for_function('ready')
+ p.wait_for_function('ready');p.click("#skipGuide")
  print(p.evaluate("Array.from(document.fonts,f=>[f.family,f.status])"))
  snap('hero12');tap('enter');p.wait_for_function("!document.querySelector('#controls').inert && scrollY>=innerHeight-1");p.wait_for_function("getComputedStyle(document.querySelector('#controls')).opacity==='1'")
  snap('settings12')

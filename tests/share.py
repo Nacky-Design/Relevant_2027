@@ -9,7 +9,7 @@ with sync_playwright() as pw:
   canShare:{value:d=>d.files[0] instanceof File},
   share:{value:async d=>{let f=d.files[0];window.meta=[f.name,f.type,f.size];throw new DOMException('cancel','AbortError')}}
  })""")
- p.goto(sys.argv[1]);p.wait_for_function('ready')
+ p.goto(sys.argv[1]);p.wait_for_function('ready');p.click("#skipGuide")
  p.tap('#enter');p.tap('#make');p.wait_for_function('!!pngURL')
  p.tap('#share')
  assert p.evaluate("meta[0]==='Relevant-2027.png' && meta[1]==='image/png' && meta[2]>100000 && final && !$('status').textContent")

@@ -4,7 +4,7 @@ pw=sync_playwright().start()
 b=pw.webkit.launch()
 p=b.new_page(**pw.devices['iPhone 11'],reduced_motion='reduce')
 p.goto(sys.argv[1],timeout=80000)
-p.wait_for_function('ready')
+p.wait_for_function('ready');p.click("#skipGuide")
 p.evaluate("window.manual=true; enter();document.querySelector('#all').textContent='Вернуть выбор'")
 for w,h in [(320,568),(375,667),(414,715),(390,844),(414,896),(896,414),(812,340),(768,1024),(1280,686),(1440,900)]:
  p.set_viewport_size(dict(width=w,height=h));p.wait_for_timeout(520)

@@ -27,7 +27,7 @@ with sync_playwright() as w:
   page.set_default_timeout(90000)
   page.add_init_script("Object.defineProperties(navigator,{canShare:{value:()=>true},share:{value:async()=>{}}})")
   page.goto(sys.argv[1])
-  page.wait_for_function('ready')
+  page.wait_for_function('ready');page.click("#skipGuide")
   page.click('#enter')
   page.click('#all')
   page.click('#make')

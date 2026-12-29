@@ -14,7 +14,7 @@ with sync_playwright() as w:
  order=p.evaluate("tracks.map(t=>t.src)")
  assert len(set(order))==len(order)==6
  p.reload()
- p.wait_for_function('ready')
+ p.wait_for_function('ready');p.click("#skipGuide")
  shuffled=p.evaluate("tracks.map(t=>t.src)")
  assert sorted(order)==sorted(shuffled) and order[0]!=shuffled[0]
  assert p.evaluate("tracks.every((t,i)=>$('playlist14').children[i].textContent.includes(t.title))")
