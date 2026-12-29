@@ -627,6 +627,18 @@ html:has(#welcome[open]){overflow:hidden}
  #beginYear{font-size:14px}
 }
 #steps b{white-space:nowrap}
+@media(orientation:portrait) and (max-height:690px){
+ .story{padding:0 6% 22px}
+ .village{margin-inline:-6.8%;height:min(14dvh,95px)}
+ #steps{gap:10px;margin-bottom:16px;line-height:1.26}
+ #greeting{margin-bottom:12px}
+}
+@media(orientation:portrait) and (max-height:610px){
+ #welcome{max-height:calc(100dvh - 16px)}
+ .village{height:72px}
+ #steps{gap:8px;font-size:15px}
+ #steps li{padding-left:31px}
+}
 @keyframes drift26{0%{transform:translate(0,0)}50%{transform:translate(2%,25%)}100%{transform:translate(0,50%)}}
 @media(orientation:landscape) and (max-width:740px){
  .columns h2{font-size:min(5.7dvh,2.7vw)}
@@ -665,6 +677,7 @@ html:has(#welcome[open]){overflow:hidden}
    <li>Двигайте ползунки в разделах <b>«Личное»</b> и <b>«Работа»</b>. Смотрите, как оживает снежный шар.</li>
    <li>Чтобы начать заново, нажмите <b><svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17a7 7 0 0 1 12 0M5 20h14M2 11a10 10 0 0 1 4-6m16 6a10 10 0 0 0-4-6M6 2v4H2m16-4v4h4M12 11v3m-1.5-1.5h3"/></svg> «Встряхнуть»</b>.</li>
    <li>Нажмите <b>«Моя открытка»</b> и скачайте её со своим шаром и персональным поздравительным стишком.</li>
+   <li>Под открыткой — <b>«Статистика шаров»</b> и <b>«Народный шар»</b>. Узнайте, какие желания совпали с вашими.</li>
   </ol>
   <button class="primary" id="beginYear" autofocus>Настройте свой 2027-й <span aria-hidden="true">→</span></button>
  </div>

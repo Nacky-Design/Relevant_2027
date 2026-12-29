@@ -9,6 +9,7 @@ with sync_playwright() as w:
  p.goto(sys.argv[1])
  def tap(id):p.tap('#'+id)
  def check():
+  assert p.locator('#steps li').count()==4 and 'Статистика шаров' in p.inner_text('#steps li:last-child')
   assert p.locator('#welcome').is_visible()
   assert p.evaluate("welcome.scrollWidth<=welcome.clientWidth+1 && welcome.scrollHeight<=welcome.clientHeight+1")
  p.wait_for_function('ready')
