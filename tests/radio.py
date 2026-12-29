@@ -11,6 +11,13 @@ with sync_playwright() as w:
  p.on('console',lambda m:print(m.text[:130]) if m.type=='error' else None)
  p.goto(url)
  p.wait_for_function('ready')
+ order=p.evaluate("tracks.map(t=>t.src)")
+ assert len(set(order))==len(order)==6
+ p.reload()
+ p.wait_for_function('ready')
+ shuffled=p.evaluate("tracks.map(t=>t.src)")
+ assert sorted(order)==sorted(shuffled) and order[0]!=shuffled[0]
+ assert p.evaluate("tracks.every((t,i)=>$('playlist14').children[i].textContent.includes(t.title))")
  def go(id):
   (p.tap if mobile else p.click)('#'+id)
  def status():
@@ -28,6 +35,10 @@ with sync_playwright() as w:
  for i in range(1,6):
   go('next');playing()
   assert p.evaluate("track") == i and p.evaluate("Math.abs(sound.duration-tracks[track].seconds)<1.5")
+ p.evaluate("sound.currentTime=sound.duration-.4")
+ p.wait_for_function("track===0")
+ playing()
+ go('prev');playing()
  go('play');assert p.evaluate('sound.paused')
  go('prev');assert p.evaluate("track===4")
  go('play');playing()

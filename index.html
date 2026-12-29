@@ -1133,6 +1133,22 @@ const tracks=[
  {title:"Snowman",artist:"Lofi Night",src:"audio/snowman.mp3",seconds:99,gain:.38},
  {title:"Peace Piece",artist:"Bill Evans",src:"audio/peace-piece.mp3",seconds:402,gain:1}
 ]
+// Shuffle once per load so the list, transport and automatic playback agree.
+function shuffleRadio(queue){
+ for(let i=queue.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[queue[i],queue[j]]=[queue[j],queue[i]]
+ }
+ try{
+  const key='relevant2027.radio.first'
+  if(queue.length>1 && sessionStorage.getItem(key)===queue[0].src){
+   const j=1+Math.floor(Math.random()*(queue.length-1))
+   ;[queue[0],queue[j]]=[queue[j],queue[0]]
+  }
+  sessionStorage.setItem(key,queue[0].src)
+ }catch{ /* Storage is optional. The queue is already shuffled. */ }
+}
+shuffleRadio(tracks)
 const sound=$('sound'),seek=$('seek'),volume=$('volume'),playIcon=$('play').innerHTML
 let recovering14=false,track=0,request14=0,object14=null
 function clock14(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
