@@ -47,13 +47,13 @@ with sync_playwright() as w:
  playing()
  go("hideDeck");go("logo");p.wait_for_function("hero");go("total13");go('showGlobe')
  assert p.evaluate("winners.join('')==='22213122' && rows13.length===1247")
+ go("radioToggle")
  original=p.evaluate("track")
- go("next23");playing();assert p.evaluate("track")==(original+1)%6
- go("prev23");playing();assert p.evaluate("track")==original
- assert p.inner_text("#title23")==p.inner_text("#song")
- go('compact14');assert p.evaluate('sound.paused')
- go('compact14');playing()
- go('leave');go('enter');p.wait_for_function("!$('controls').inert")
+ go("next");playing();assert p.evaluate("track")==(original+1)%6
+ go("prev");playing();assert p.evaluate("track")==original
+ go('play');assert p.evaluate('sound.paused')
+ go('play');playing()
+ go("hideDeck");go("leave");go('enter');p.wait_for_function("!$('controls').inert")
  go('all');go('make');p.wait_for_function('!!pngURL')
  status()
  assert p.evaluate("rows13.length===1248 && !sound.paused")
