@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+ <title>Снежный шар · Relevant</title>
+ <defs>
+  <radialGradient id="sky" cx=".43" cy=".84" r=".82">
+   <stop stop-color="#4378b9"/><stop offset=".65" stop-color="#193e79"/><stop offset="1" stop-color="#081933"/>
+  </radialGradient>
+  <linearGradient id="gold">
+   <stop stop-color="#c47c3c"/><stop offset=".35" stop-color="#ffe6a6"/><stop offset=".7" stop-color="#efb65e"/><stop offset="1" stop-color="#b96a2f"/>
+  </linearGradient>
+ </defs>
+ <circle cx="32" cy="28" r="26.5" fill="url(#sky)" stroke="#afdcff" stroke-width="3"/>
+ <path d="M11 20A22 22 0 0 1 24 7" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"/>
+ <path fill="#eaf7ff" d="M11 39Q20 36 32 39Q43 36 53 39Q47 53 32 53T11 39"/>
+ <path fill="#ffcf76" d="M32 15 40 25H36L43 32H39L47 40H17L25 32H21L28 25H24Z"/>
+ <path fill="#fff3c8" d="M32 5 34 11 40 13 34 15 32 21 30 15 24 13 30 11Z"/>
+ <g fill="#fff"><circle cx="16" cy="28" r="2.4"/><circle cx="47" cy="20" r="2.5"/><circle cx="51" cy="31" r="1.6"/></g>
+ <path fill="url(#gold)" stroke="#49281c" stroke-width="2" d="M16 51Q16 49 19 49H45Q48 49 48 51L52 60Q53 63 49 63H15Q11 63 12 60Z"/>
+ <path stroke="#784423" stroke-width="2" d="M16 58H48"/>
+</svg>
