@@ -26,7 +26,7 @@ output{font:400 clamp(16px,min(1.45vw,2.25svh),26px) Arial;color:#ffda9e;letter-
 input{appearance:none;background:radial-gradient(circle,#ffe4bb 3px,transparent 4px) center/100% 100% no-repeat,linear-gradient(to right,#ffc67e var(--val),#ffe4bb80 var(--val)) center/95% 2px no-repeat;width:100%;margin:0;height:clamp(32px,5vh,58px);cursor:pointer;touch-action:pan-y}
 input::-webkit-slider-thumb{appearance:none;border:3px solid #fff1d6;border-radius:50%;background:#eab16e;width:22px;height:22px;box-shadow:0 0 15px #ffbb5990}
 input::-moz-range-thumb{border:3px solid #fff1d6;border-radius:50%;background:#eab16e;width:16px;height:16px}
-footer button,.actions button{border:1px solid #ffe3af80;border-radius:50px;padding:.75em 1.35em;display:flex;align-items:center;gap:8px}
+footer button,:is(.actions button,.surveyBtn){border:1px solid #ffe3af80;border-radius:50px;padding:.75em 1.35em;display:flex;align-items:center;gap:8px}
 
 .actions,footer{display:flex;gap:12px;font-size:clamp(17px,min(1.5vw,2.55svh),27px)}.actions{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);white-space:nowrap}
 .primary{background:#ffdcaa;color:#291906;font-weight:bold}.primary:hover{background:#fff2d8;color:#251402}
@@ -47,7 +47,7 @@ nav{position:absolute;top:54%;width:90%;left:5%;display:flex;justify-content:spa
 .arr{margin:0;width:36px;height:36px}#group{font:22px F;color:#ffdb9e}
 #rows{inset:61% 5% 16%;grid-template-columns:47% 47%}label{font-size:clamp(16px,4vw,22px);gap:0}output{font-size:16px}input{height:4.6svh;min-height:26px}
 #rows label{grid-area:auto!important}#rows:not(.job) label:nth-child(n+5),#rows.job label:nth-child(-n+4){display:none}
-.actions{bottom:7%;font-size:16px;gap:7px}.actions button,footer button{padding:.68em .9em}
+.actions{bottom:7%;font-size:16px;gap:7px}:is(.actions button,.surveyBtn),footer button{padding:.68em .9em}
 .final #stage{left:50%;width:min(36svh,85vw);top:22%}.final #finish{top:41%;left:3%;width:94%;text-align:center;transform:none}
 h2{font-size:4svh}h3{font-size:3.5svh}p,#note,footer{font-size:clamp(14px,1.94svh,21px);line-height:1.22;margin:1svh 0}footer{justify-content:center;gap:6px}
 .final .shade{background:#0e0906b0}
@@ -81,7 +81,7 @@ input::-webkit-slider-thumb{-webkit-appearance:none}
 #controls[inert]{pointer-events:none;visibility:hidden}
 #shake:before{content:'';position:absolute;inset:50% 0 auto;height:44px;transform:translateY(-50%)}
 .final main{overflow:hidden}
-.final footer button,.actions button{min-height:44px;justify-content:center}
+.final footer button,:is(.actions button,.surveyBtn){min-height:44px;justify-content:center}
 #ball{clip-path:none}
 #ball canvas,#ball #base{clip-path:url(#shell)}
 #intro[inert]{pointer-events:none}
@@ -99,7 +99,7 @@ label{line-height:1.1;gap:0;font-size:clamp(16px,4.4vw,22px);min-width:0}
 input{height:44px}
 output{white-space:nowrap;font-size:clamp(16px,4vw,20px);letter-spacing:-.045em;line-height:1.1}
 .actions{bottom:calc(var(--safe) + 12px);width:92%;justify-content:center}
-.actions button,.final footer button{font-size:16px;padding:9px clamp(10px,3.7vw,24px)}
+:is(.actions button,.surveyBtn),.final footer button{font-size:16px;padding:9px clamp(10px,3.7vw,24px)}
 
 #shake{font-size:clamp(12px,3.6vw,18px)}
 .final #finish{gap:clamp(18px,4.6dvh,46px)}
@@ -122,7 +122,7 @@ main{--bottom:calc(var(--safe) + 50px)}
 label,output{font-size:16px;line-height:1;gap:0}
 input{height:clamp(30px,10dvh,44px)}
 .actions{bottom:var(--safe);font-size:16px}
-.actions button{padding:6px 10px}
+:is(.actions button,.surveyBtn){padding:6px 10px}
 #shake{width:40%;font-size:12px;height:7%}
 .final #finish{gap:3dvh}
 #paper,#paper.big{width:111dvh}
@@ -157,7 +157,7 @@ input{height:clamp(30px,10dvh,44px)}
 .columns h2{font-size:clamp(19px,5.7dvh,29px)}
 #rows{top:10dvh;bottom:5px;grid-template-rows:repeat(4,1fr);align-items:center}
 #rows input{height:clamp(26px,10dvh,44px)}
-.actions{gap:5px}.actions button{font-size:15px;padding:6px 9px}
+.actions{gap:5px}:is(.actions button,.surveyBtn){font-size:15px;padding:6px 9px}
 }
 @font-face{font-family:Golos;src:url(assets/golos.woff2) format('woff2');font-weight:400 900;font-display:swap}
 label,output,.actions,footer,#shake{font-family:Golos,Arial,sans-serif;letter-spacing:-.02em}
@@ -165,7 +165,7 @@ label{font-weight:500}
 .primary{font-weight:600}
 button{transition:box-shadow .22s,color .2s}
 #ball,#shake{-webkit-tap-highlight-color:transparent}
-button:where(:not(#ball)):active,.actions button:hover,footer button:hover,#enter{box-shadow:0 0 22px #f5b45238,inset 0 0 18px #ffb33735}
+button:where(:not(#ball)):active,:is(.actions button,.surveyBtn):hover,footer button:hover,#enter{box-shadow:0 0 22px #f5b45238,inset 0 0 18px #ffb33735}
 #ball.glint:after{position:absolute;content:'';left:8%;top:.8%;width:84%;height:84%;border-radius:50%;background:linear-gradient(115deg,transparent 39%,#ffefc999 48%,transparent 54%) 100% 0/300% 100%;mask-image:radial-gradient(closest-side,transparent 80%,#000 96%,transparent);animation:glide 1.6s ease-out both;pointer-events:none}
 @keyframes glide{from{background-position:100% 0;opacity:0}35%{opacity:.8}to{background-position:0 0;opacity:0}}
 @media(min-aspect-ratio:1101/1000) and (min-height:541px){
@@ -183,12 +183,12 @@ button:where(:not(#ball)):active,.actions button:hover,footer button:hover,#ente
  #rows{row-gap:9px}
  h1{letter-spacing:-.05em;font-size:min(8.1vw,7.2dvh)}
  label{font-size:clamp(16px,4.15vw,22px)}
- .actions button,.final footer button{padding-inline:clamp(9px,3vw,18px)}
+ :is(.actions button,.surveyBtn),.final footer button{padding-inline:clamp(9px,3vw,18px)}
  .actions{width:98%}
  #all{font-size:clamp(14px,3.85vw,17px)}
 }
 @media(max-width:360px){
- .actions button,.final footer button{font-size:14px;padding-inline:9px}
+ :is(.actions button,.surveyBtn),.final footer button{font-size:14px;padding-inline:9px}
  #all{font-size:14px}
  output{font-size:15px}
 }
@@ -264,7 +264,6 @@ body.final #radio{display:none}
 #sHead span{font-size:14px}
 #sHead button,#sFoot button{min-height:44px}
 #sFoot{justify-content:center;gap:24px;padding:10px 10px max(16px,env(safe-area-inset-bottom))}
-#sFoot .primary,#compare{padding:12px 22px;border-radius:40px;background:#ffddab;color:#2c180a;font-weight:600}
 #survey[data-view=stats] :is(#popular,#goStats),#survey[data-view=globe] :is(#numbers,#showGlobe){display:none}
 #sBody{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;display:flex;flex-direction:column;padding:0 var(--edge)}
 #heading13{font:400 clamp(36px,min(5vw,7.2dvh),86px)/1.16 Arial;letter-spacing:-.055em;text-align:center;margin:auto 0 0;padding:0 0 2dvh;outline:0}
@@ -306,9 +305,8 @@ body.final #radio{display:none}
  .final #finish{gap:1.65dvh}
  #compare13 button{font-size:14px;padding:7px}
  #sHead{min-height:54px}
- #sHead button,#sHead span,#sFoot button{font-size:14px}
+ #sHead span{font-size:14px}
  #sFoot{gap:14px}
- #sFoot #compare{padding:10px 14px}
  #heading13{margin:0;padding:6px 0 14px;font-size:clamp(32px,8.5vw,56px)}
  #breakdown{grid-template-columns:1fr;gap:22px}
  .line13{gap:6px;font-size:13px;margin-bottom:24px}
@@ -381,7 +379,7 @@ body.final #radio{display:none}
 @media(max-aspect-ratio:11/10) and (max-height:790px){
  #survey[data-view=globe] #heading13{padding:0 0 3px}
  #survey[data-view=globe] #sHead{min-height:44px}
- #survey[data-view=globe] #sFoot{min-height:48px;padding-block:2px max(3px,env(safe-area-inset-bottom))}
+ #survey[data-view=globe] #sFoot{min-height:48px;padding-block:2px max(10px,env(safe-area-inset-bottom))}
  #popular>div:not(#globe13)>div{margin:0 0 6px}
  #globe13{width:min(98vw,44dvh)}
 }
@@ -456,7 +454,7 @@ body.final #table19{display:none}
  #shake span{display:none}
  #shake svg{width:22px;height:22px}
  #controls .actions{gap:6px}
- .actions button{padding-inline:clamp(6px,2.6vw,16px)}
+ :is(.actions button,.surveyBtn){padding-inline:clamp(6px,2.6vw,16px)}
 }
 @media(max-width:370px){
  #controls .actions{gap:4px}
@@ -465,6 +463,31 @@ body.final #table19{display:none}
 @media(orientation:landscape) and (max-height:540px){
  #shake{width:44px;padding:0;height:44px}
  #shake span{display:none}
+}
+#survey .surveyBtn{font-family:Golos,Arial,sans-serif;letter-spacing:-.02em;line-height:normal;white-space:nowrap}
+#survey .surveyBtn:not(.primary){color:#fff8eb}
+#survey .surveyBtn:not(.primary):hover{color:var(--gold)}
+#survey .surveyBtn[hidden]{display:none}
+#survey #sFoot{gap:12px}
+@media(min-aspect-ratio:1101/1000) and (min-height:541px){
+ .surveyBtn{font-size:clamp(17px,min(1.5vw,2.55svh),27px)}
+ #sHead{padding-block:10px}
+}
+@media(max-aspect-ratio:11/10){
+ #survey #sFoot{gap:6px;padding-inline:4px}
+ #sHead{padding-block:max(4px,env(safe-area-inset-top)) 4px;height:auto}
+}
+@media(max-width:390px){
+ #survey .surveyBtn{font-size:14px;padding-inline:7px}
+ #survey #sHead{padding-inline:8px}
+ #sHead span{font-size:12px}
+}
+@media(max-width:345px){
+ #sHead span{font-size:11px}
+ #survey #sFoot{gap:4px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #sHead{height:auto;min-height:48px}
 }
 </style><body><main><img id="room" src="assets/room.webp" alt=""><div class="shade"></div><div id="table19"></div>
 <svg width="0" height="0" style="position:absolute"><clipPath id="shell" clipPathUnits="objectBoundingBox"><path transform="scale(.000797448)" d="M271 940 A525 527 0 1 1 981 940 Q991 947 991 959 L1012 1138 C1018 1253 238 1253 239 1138 L260 958 Q260 949 271 940Z"/></clipPath></svg>
@@ -490,7 +513,7 @@ body.final #table19{display:none}
 <small id="notice14" role="status"></small>
 <div id="playlist14"></div></section></aside>
 <dialog id="survey" aria-labelledby="heading13">
-<div id="sHead"><button id="leave"></button><button id="compact14"></button><span><span id="cnt13"></span> шаров в подборке</span></div>
+<div id="sHead"><button id="leave" class="surveyBtn"></button><button id="compact14"></button><span><span id="cnt13"></span> шаров в подборке</span></div>
 <div id="sBody">
 <h2 id="heading13" tabindex="-1"></h2>
 <div id="numbers">
@@ -503,7 +526,7 @@ body.final #table19{display:none}
 <div id="votesL"></div><div id="votesR"></div>
 </div>
 </div>
-<div id="sFoot"><button id="goStats">К статистике</button><button id="compare"></button><button id="showGlobe" class="primary">Показать народный шар</button></div>
+<div id="sFoot"><button id="goStats" class="surveyBtn">К статистике</button><button id="compare" class="surveyBtn primary"></button><button id="showGlobe" class="surveyBtn primary">Показать народный шар</button></div>
 </dialog>
 
 <img hidden id="sprite" src="assets/sprite.webp">
