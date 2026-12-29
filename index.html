@@ -164,7 +164,8 @@ label,output,.actions,footer,#shake{font-family:Golos,Arial,sans-serif;letter-sp
 label{font-weight:500}
 .primary{font-weight:600}
 button{transition:box-shadow .22s,color .2s}
-button:active,.actions button:hover,footer button:hover,#enter{box-shadow:0 0 22px #f5b45238,inset 0 0 18px #ffb33735}
+#ball,#shake{-webkit-tap-highlight-color:transparent}
+button:where(:not(#ball)):active,.actions button:hover,footer button:hover,#enter{box-shadow:0 0 22px #f5b45238,inset 0 0 18px #ffb33735}
 #ball.glint:after{position:absolute;content:'';left:8%;top:.8%;width:84%;height:84%;border-radius:50%;background:linear-gradient(115deg,transparent 39%,#ffefc999 48%,transparent 54%) 100% 0/300% 100%;mask-image:radial-gradient(closest-side,transparent 80%,#000 96%,transparent);animation:glide 1.6s ease-out both;pointer-events:none}
 @keyframes glide{from{background-position:100% 0;opacity:0}35%{opacity:.8}to{background-position:0 0;opacity:0}}
 @media(min-aspect-ratio:1101/1000) and (min-height:541px){
