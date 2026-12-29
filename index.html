@@ -826,6 +826,58 @@ html:has(#welcome[open]){overflow:hidden}
  #controls nav button{font-size:21px}
  #survey #globe13{width:min(94vw,32dvh)}
 }
+#cardBody{display:contents}
+#galleryHome,#readHint{display:none}
+#reader{background:transparent;border:none;padding:0;max-width:96vw}
+#letter{
+ position:relative;padding:16px 6% 32px;isolation:isolate;
+ background:radial-gradient(ellipse,#fffdf3,#f4e7cb) padding-box,
+ repeating-linear-gradient(120deg,#a53526 0 10px,#fffaea 10px 20px,#1a384e 20px 30px,#fffaea 30px 40px) border-box;
+ border:6px solid transparent
+}
+#letter:before{content:"";position:absolute;inset:5px;border:1px solid #bf9858;pointer-events:none}
+#letter header{display:flex;align-items:center;justify-content:space-evenly;margin:0 -4%}
+#letter h2{font:clamp(26px,7.6vw,39px)/1.04 F,serif;margin:0}
+#postage{width:29%;mix-blend-mode:normal}
+#letter #detail{display:block;position:relative;width:min(83%,32dvh);aspect-ratio:1;margin:0 auto}
+#letter #close{position:sticky;z-index:3;top:10px;margin:0 -3% -44px 0;transform:translateY(-8px);border:1px solid #ae854d80;background:#fff9e9}
+#letter header{padding-right:28px}
+#letter #poetry{font:clamp(16px,4.36vw,22px)/1.4 Card,Georgia,serif;text-wrap:balance;margin:8px -4% 0}
+#poetry:before,#poetry:after{display:block;content:"✧    ✦    ✧";color:#ab7a32;white-space:pre;font-size:15px;margin:10px auto}
+#letter p:last-of-type{font:italic clamp(16px,4.35vw,21px)/1.32 Georgia,serif;text-wrap:balance}
+#letter b{font-size:15px}
+@media(orientation:portrait){
+ .final #galleryHome,#survey #galleryHome{display:grid;place-items:center;position:fixed;top:var(--head32);left:50%;transform:translateX(-50%);height:44px}
+ #galleryHome img{width:clamp(106px,29vw,138px)}
+ #survey #sHead,.final #finish{padding:0}
+ #survey #sHead{height:calc(var(--head32) + 58px);min-height:0}
+ .final #finish{display:flex;flex-direction:column;justify-content:flex-start;gap:0;overflow:hidden;padding-top:calc(var(--head32) + 58px)}
+ #finish .pageTurns,#survey .pageTurns{
+  position:static;transform:none;order:3;flex:none;display:flex;width:100%;margin:0;
+  padding:10px var(--edge32) var(--bar32);border-top:1px solid #ffda9e35;background:#130a05a6
+ }
+ #finish .pageTurns button,#survey .pageTurns button{min-height:46px;font-size:clamp(13px,3.7vw,18px);gap:5px}
+ #cardBody{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;width:100%;padding:22px 0;gap:clamp(14px,2.6dvh,28px)}
+ #cardBody>*{flex:none}
+ .final #cardBody #paper{height:auto;width:min(88vw,68dvh);max-height:none}
+ #readHint{display:block;color:#ffe4bc;font:400 clamp(14px,3.8vw,17px)/1.4 Golos,sans-serif;min-height:44px;max-width:92vw;text-wrap:balance}
+ .final #cardBody #verse{display:none}
+ #cardBody #personal13{font:400 clamp(14px,3.8vw,18px)/1.4 Golos,sans-serif;text-wrap:balance}
+ #cardBody #status{position:static}
+ #status:empty{display:none}
+ #survey #votesL,#survey #votesR,#survey #sFoot{display:none}
+ #survey[data-view=globe] #popular{display:block;flex:none;margin:0}
+ #survey #globe13{width:min(86vw,42dvh);margin:0 auto 22px;text-align:center}
+ #survey #globe13 #compare{min-height:44px;margin:6px auto 0;padding:10px 20px;font-size:16px}
+ #survey #sBody{padding:0 var(--edge32) 24px}
+ #sBody>*{flex:none}
+ #survey #breakdown{grid-template-columns:1fr;gap:24px}
+ #survey #breakdown summary{font-size:clamp(15px,4vw,19px);min-height:58px}
+ #survey #heading13 small{display:grid;gap:4px;font-size:clamp(14px,3.7vw,17px);margin-top:10px}
+ #survey #heading13 small span{white-space:normal;text-wrap:balance}
+ #survey #heading13 small span+span:before{content:none}
+ #reader{top:var(--head32);max-height:calc(100dvh - var(--head32) - 58px - var(--bar32));margin:54px auto 0;width:min(94vw,540px)}
+}
 </style><body><dialog id="welcome" aria-labelledby="greeting" aria-describedby="steps">
  <div class="story"><div class="frame27" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg></div>
   <div class="village" aria-hidden="true"><div class="drift27"></div><i><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="491" cy="179" r="1.4" opacity="0.5"/><circle cx="201" cy="18" r="0.8" opacity="0.5"/><circle cx="341" cy="64" r="1.4" opacity="0.6"/><circle cx="187" cy="63" r="1" opacity="0.6"/><circle cx="73" cy="163" r="0.8" opacity="0.7"/><circle cx="435" cy="106" r="0.8" opacity="0.8"/><circle cx="450" cy="89" r="0.8" opacity="0.8"/><circle cx="489" cy="64" r="1" opacity="0.7"/><circle cx="345" cy="156" r="1" opacity="0.8"/><circle cx="144" cy="25" r="1.8" opacity="0.5"/><circle cx="38" cy="174" r="0.8" opacity="0.4"/><circle cx="470" cy="38" r="1.4" opacity="0.7"/><circle cx="52" cy="44" r="0.8" opacity="0.6"/><circle cx="154" cy="88" r="1.8" opacity="0.3"/><circle cx="315" cy="112" r="1.8" opacity="0.5"/><circle cx="12" cy="92" r="1" opacity="0.5"/><circle cx="181" cy="123" r="1.4" opacity="0.7"/><circle cx="62" cy="132" r="1" opacity="0.4"/><circle cx="212" cy="125" r="0.8" opacity="0.5"/><circle cx="346" cy="14" r="1.8" opacity="0.5"/><circle cx="117" cy="77" r="1.4" opacity="0.7"/><circle cx="84" cy="76" r="1.8" opacity="0.6"/><circle cx="291" cy="131" r="0.8" opacity="0.7"/><circle cx="23" cy="72" r="1" opacity="0.6"/><circle cx="123" cy="0" r="0.8" opacity="0.5"/><circle cx="194" cy="75" r="0.8" opacity="0.3"/><circle cx="433" cy="105" r="1.8" opacity="0.8"/><circle cx="3" cy="46" r="1.4" opacity="0.8"/><circle cx="14" cy="158" r="1" opacity="0.4"/><circle cx="390" cy="49" r="1.4" opacity="0.6"/><circle cx="64" cy="88" r="0.8" opacity="0.4"/><circle cx="64" cy="20" r="1.4" opacity="0.4"/><circle cx="140" cy="118" r="1.8" opacity="0.3"/><circle cx="238" cy="152" r="1.4" opacity="0.5"/><circle cx="31" cy="168" r="1.8" opacity="0.4"/><circle cx="319" cy="136" r="1.8" opacity="0.4"/><circle cx="447" cy="77" r="1" opacity="0.7"/><circle cx="153" cy="85" r="0.8" opacity="0.4"/><circle cx="127" cy="120" r="0.8" opacity="0.4"/><circle cx="444" cy="81" r="1.4" opacity="0.3"/><circle cx="129" cy="26" r="1.8" opacity="0.3"/><circle cx="383" cy="52" r="1" opacity="0.7"/><circle cx="20" cy="47" r="1.8" opacity="0.3"/><circle cx="454" cy="154" r="0.8" opacity="0.4"/></svg><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="491" cy="179" r="1.4" opacity="0.5"/><circle cx="201" cy="18" r="0.8" opacity="0.5"/><circle cx="341" cy="64" r="1.4" opacity="0.6"/><circle cx="187" cy="63" r="1" opacity="0.6"/><circle cx="73" cy="163" r="0.8" opacity="0.7"/><circle cx="435" cy="106" r="0.8" opacity="0.8"/><circle cx="450" cy="89" r="0.8" opacity="0.8"/><circle cx="489" cy="64" r="1" opacity="0.7"/><circle cx="345" cy="156" r="1" opacity="0.8"/><circle cx="144" cy="25" r="1.8" opacity="0.5"/><circle cx="38" cy="174" r="0.8" opacity="0.4"/><circle cx="470" cy="38" r="1.4" opacity="0.7"/><circle cx="52" cy="44" r="0.8" opacity="0.6"/><circle cx="154" cy="88" r="1.8" opacity="0.3"/><circle cx="315" cy="112" r="1.8" opacity="0.5"/><circle cx="12" cy="92" r="1" opacity="0.5"/><circle cx="181" cy="123" r="1.4" opacity="0.7"/><circle cx="62" cy="132" r="1" opacity="0.4"/><circle cx="212" cy="125" r="0.8" opacity="0.5"/><circle cx="346" cy="14" r="1.8" opacity="0.5"/><circle cx="117" cy="77" r="1.4" opacity="0.7"/><circle cx="84" cy="76" r="1.8" opacity="0.6"/><circle cx="291" cy="131" r="0.8" opacity="0.7"/><circle cx="23" cy="72" r="1" opacity="0.6"/><circle cx="123" cy="0" r="0.8" opacity="0.5"/><circle cx="194" cy="75" r="0.8" opacity="0.3"/><circle cx="433" cy="105" r="1.8" opacity="0.8"/><circle cx="3" cy="46" r="1.4" opacity="0.8"/><circle cx="14" cy="158" r="1" opacity="0.4"/><circle cx="390" cy="49" r="1.4" opacity="0.6"/><circle cx="64" cy="88" r="0.8" opacity="0.4"/><circle cx="64" cy="20" r="1.4" opacity="0.4"/><circle cx="140" cy="118" r="1.8" opacity="0.3"/><circle cx="238" cy="152" r="1.4" opacity="0.5"/><circle cx="31" cy="168" r="1.8" opacity="0.4"/><circle cx="319" cy="136" r="1.8" opacity="0.4"/><circle cx="447" cy="77" r="1" opacity="0.7"/><circle cx="153" cy="85" r="0.8" opacity="0.4"/><circle cx="127" cy="120" r="0.8" opacity="0.4"/><circle cx="444" cy="81" r="1.4" opacity="0.3"/><circle cx="129" cy="26" r="1.8" opacity="0.3"/><circle cx="383" cy="52" r="1" opacity="0.7"/><circle cx="20" cy="47" r="1.8" opacity="0.3"/><circle cx="454" cy="154" r="0.8" opacity="0.4"/></svg></i><i><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="287" cy="138" r="1" opacity="0.3"/><circle cx="454" cy="93" r="1.4" opacity="0.8"/><circle cx="514" cy="53" r="1.8" opacity="0.8"/><circle cx="195" cy="41" r="0.8" opacity="0.5"/><circle cx="246" cy="133" r="1" opacity="0.8"/><circle cx="329" cy="97" r="1.8" opacity="0.5"/><circle cx="67" cy="62" r="0.8" opacity="0.7"/><circle cx="49" cy="178" r="1" opacity="0.3"/><circle cx="501" cy="139" r="0.8" opacity="0.6"/><circle cx="106" cy="168" r="1" opacity="0.5"/><circle cx="497" cy="179" r="1.4" opacity="0.8"/><circle cx="391" cy="86" r="0.8" opacity="0.6"/><circle cx="353" cy="92" r="1.8" opacity="0.5"/><circle cx="499" cy="48" r="1" opacity="0.7"/><circle cx="245" cy="57" r="1.4" opacity="0.3"/><circle cx="315" cy="177" r="1.4" opacity="0.8"/><circle cx="168" cy="103" r="1.8" opacity="0.5"/><circle cx="430" cy="67" r="0.8" opacity="0.4"/><circle cx="112" cy="134" r="1.8" opacity="0.7"/><circle cx="42" cy="14" r="1.8" opacity="0.4"/><circle cx="269" cy="25" r="0.8" opacity="0.4"/><circle cx="250" cy="76" r="1.8" opacity="0.7"/><circle cx="264" cy="70" r="0.8" opacity="0.4"/><circle cx="57" cy="116" r="0.8" opacity="0.3"/><circle cx="250" cy="138" r="1.4" opacity="0.8"/><circle cx="153" cy="28" r="0.8" opacity="0.8"/><circle cx="233" cy="6" r="1.4" opacity="0.6"/><circle cx="347" cy="0" r="1.8" opacity="0.8"/><circle cx="87" cy="136" r="0.8" opacity="0.5"/><circle cx="288" cy="172" r="0.8" opacity="0.3"/><circle cx="182" cy="156" r="1" opacity="0.4"/><circle cx="19" cy="143" r="1.4" opacity="0.6"/><circle cx="46" cy="95" r="0.8" opacity="0.6"/><circle cx="154" cy="84" r="1.8" opacity="0.5"/><circle cx="287" cy="51" r="1.4" opacity="0.5"/><circle cx="197" cy="105" r="1.8" opacity="0.7"/><circle cx="138" cy="16" r="1.8" opacity="0.8"/><circle cx="445" cy="100" r="1.8" opacity="0.5"/><circle cx="445" cy="111" r="1" opacity="0.3"/><circle cx="126" cy="35" r="1.8" opacity="0.4"/><circle cx="145" cy="72" r="1.8" opacity="0.7"/><circle cx="398" cy="84" r="1" opacity="0.5"/><circle cx="342" cy="23" r="0.8" opacity="0.3"/><circle cx="506" cy="42" r="1.8" opacity="0.3"/></svg><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="287" cy="138" r="1" opacity="0.3"/><circle cx="454" cy="93" r="1.4" opacity="0.8"/><circle cx="514" cy="53" r="1.8" opacity="0.8"/><circle cx="195" cy="41" r="0.8" opacity="0.5"/><circle cx="246" cy="133" r="1" opacity="0.8"/><circle cx="329" cy="97" r="1.8" opacity="0.5"/><circle cx="67" cy="62" r="0.8" opacity="0.7"/><circle cx="49" cy="178" r="1" opacity="0.3"/><circle cx="501" cy="139" r="0.8" opacity="0.6"/><circle cx="106" cy="168" r="1" opacity="0.5"/><circle cx="497" cy="179" r="1.4" opacity="0.8"/><circle cx="391" cy="86" r="0.8" opacity="0.6"/><circle cx="353" cy="92" r="1.8" opacity="0.5"/><circle cx="499" cy="48" r="1" opacity="0.7"/><circle cx="245" cy="57" r="1.4" opacity="0.3"/><circle cx="315" cy="177" r="1.4" opacity="0.8"/><circle cx="168" cy="103" r="1.8" opacity="0.5"/><circle cx="430" cy="67" r="0.8" opacity="0.4"/><circle cx="112" cy="134" r="1.8" opacity="0.7"/><circle cx="42" cy="14" r="1.8" opacity="0.4"/><circle cx="269" cy="25" r="0.8" opacity="0.4"/><circle cx="250" cy="76" r="1.8" opacity="0.7"/><circle cx="264" cy="70" r="0.8" opacity="0.4"/><circle cx="57" cy="116" r="0.8" opacity="0.3"/><circle cx="250" cy="138" r="1.4" opacity="0.8"/><circle cx="153" cy="28" r="0.8" opacity="0.8"/><circle cx="233" cy="6" r="1.4" opacity="0.6"/><circle cx="347" cy="0" r="1.8" opacity="0.8"/><circle cx="87" cy="136" r="0.8" opacity="0.5"/><circle cx="288" cy="172" r="0.8" opacity="0.3"/><circle cx="182" cy="156" r="1" opacity="0.4"/><circle cx="19" cy="143" r="1.4" opacity="0.6"/><circle cx="46" cy="95" r="0.8" opacity="0.6"/><circle cx="154" cy="84" r="1.8" opacity="0.5"/><circle cx="287" cy="51" r="1.4" opacity="0.5"/><circle cx="197" cy="105" r="1.8" opacity="0.7"/><circle cx="138" cy="16" r="1.8" opacity="0.8"/><circle cx="445" cy="100" r="1.8" opacity="0.5"/><circle cx="445" cy="111" r="1" opacity="0.3"/><circle cx="126" cy="35" r="1.8" opacity="0.4"/><circle cx="145" cy="72" r="1.8" opacity="0.7"/><circle cx="398" cy="84" r="1" opacity="0.5"/><circle cx="342" cy="23" r="0.8" opacity="0.3"/><circle cx="506" cy="42" r="1.8" opacity="0.3"/></svg></i><span></span></div>
@@ -849,8 +901,8 @@ document.getElementById('welcome').showModal()
 <div id="stage"><button id="ball" aria-label="Поднять снег в шаре"><img id="base" src="assets/base.webp" alt=""><canvas width="1254" height="1254" id="fx"></canvas></button></div>
 <section id="controls" inert><nav aria-label="Разделы настроек"><button aria-pressed="true">Личное</button><button aria-pressed="false">Работа</button></nav>
 <div class="columns"><h2>Личное</h2><h2>Работа</h2></div><div id="rows"></div><div class="actions"><button id="shake" title="Встряхнуть и сбросить настройки" aria-label="Встряхнуть и сбросить настройки"><svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10a8.5 8.5 0 1 1 2.1 8M3.5 4.5V10H9"/></svg><span>Встряхнуть</span></button><button id="all">Всё и сразу</button><button class="primary" id="make">Моя открытка</button></div></section>
-<section id="finish"><div class="pageTurns" role="group" aria-label="Перелистнуть"><button id="direct13"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27"/><path d="M17 28h22m-9-9 9 9-9 9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Народный шар</span></button><button id="statsLink"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27"/><path d="M17 28h22m-9-9 9 9-9 9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Статистика шаров</span></button></div><button id="paper" aria-label="Увеличить или уменьшить открытку"><canvas id="seal" aria-hidden="true" width="440" height="310"></canvas><canvas id="post" width="2400" height="1600"></canvas></button><p id="verse" hidden></p><footer><button id="share" hidden aria-label="Поделиться открыткой"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2M7 7l5-5 5 5M7 10H4v12h16V10h-3"/></svg></button><button class="primary" id="save">Скачать PNG</button><button id="back">Внести правки</button></footer><div id="compare13"><div id="personal13"></div></div><span role="status" id="status"></span>
-<dialog id="reader" aria-label="Открытка крупным планом"><button id="close" aria-label="Закрыть">×</button><h2>С Новым 2027 годом!</h2><canvas id="detail" width="640" height="640"></canvas><p id="poetry"></p><p>Пусть всё задуманное сбудется с первого раза. Без правок, переносов и дополнительных согласований.</p><b>Ваша команда Relevant</b></dialog>
+<section id="finish"><div class="pageTurns" role="group" aria-label="Перелистнуть"><button id="direct13"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27"/><path d="M17 28h22m-9-9 9 9-9 9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Народный шар</span></button><button id="statsLink"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27"/><path d="M17 28h22m-9-9 9 9-9 9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Статистика шаров</span></button></div><div id="cardBody"><button id="paper" aria-label="Увеличить или уменьшить открытку"><canvas id="seal" aria-hidden="true" width="440" height="310"></canvas><canvas id="post" width="2400" height="1600"></canvas></button><button id="readHint">Нажмите на открытку, чтобы прочитать стих</button><p id="verse" hidden></p><footer><button id="share" hidden aria-label="Поделиться открыткой"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2M7 7l5-5 5 5M7 10H4v12h16V10h-3"/></svg></button><button class="primary" id="save">Скачать PNG</button><button id="back">Внести правки</button></footer><div id="compare13"><div id="personal13"></div></div><span role="status" id="status"></span></div>
+<dialog id="reader" aria-label="Открытка крупным планом"><article id="letter"><button id="close" aria-label="Закрыть">×</button><header><h2>С Новым<br>2027 годом!</h2><canvas id="postage" width="490" height="438" aria-hidden="true"></canvas></header><button id="detail" aria-label="Поднять снег в шаре"></button><p id="poetry"></p><p>Пусть всё задуманное сбудется с первого раза. Без правок, переносов и дополнительных согласований.</p><b>Ваша команда Relevant</b></article></dialog>
 </section>
 <noscript>Откройте HTML в браузере с JavaScript</noscript></main><audio id="sound" preload="none" playsinline></audio><aside id="radio"><button id="how" aria-label="Как настроить Новый год" aria-haspopup="dialog" aria-controls="welcome" title="Как это работает"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.4" r="1.15" fill="currentColor" stroke="none"/><path d="M10.6 11H12v6m-1.6 0h3.2" stroke-linecap="round"/></svg></button>
 <button id="radioToggle" aria-label="Открыть плеер" aria-expanded="false"><svg viewBox="0 0 100 26" class="wire"><path d="M0 2 Q48 31 100 2"/></svg><span id="bulbs"></span><i id="eq"><i></i><i></i><i></i><i></i><i></i></i><span>Relevant Radio</span></button>
@@ -1267,7 +1319,7 @@ window.onscroll=window.onresize=layout
 window.addEventListener('orientationchange',()=>{const wasEditing=!hero;setTimeout(()=>{if(wasEditing&&!final)scrollTo(0,document.documentElement.scrollHeight);layout()},380)})
 layout()
 $('make').onclick=()=>{
-mine=levels.slice();prepare13();cancelUndo();final=true;document.body.classList.add('final');$('stage').style.cssText='';document.documentElement.style.overflow='hidden'
+$('cardBody').scrollTop=0;mine=levels.slice();prepare13();cancelUndo();final=true;document.body.classList.add('final');$('stage').style.cssText='';document.documentElement.style.overflow='hidden'
 let poem=generate(levels,touched).lines
 $('verse').textContent=poem.slice(0,4).concat('',poem.slice(4)).join(String.fromCharCode(10))
 postcard()
@@ -1379,10 +1431,23 @@ $('save').onclick=()=>{
 $('paper').onclick=()=>{
  if(matchMedia('(orientation:portrait), (max-height:540px)').matches){
   $('poetry').textContent=$('verse').textContent
-  $('detail').getContext('2d').drawImage($('post'),690,299,1020,1020,0,0,640,640)
+  const postal=$('postage').getContext('2d')
+  postal.clearRect(0,0,490,438)
+  postal.save()
+  postal.translate(300,183);postal.rotate(.083)
+  postal.beginPath();postal.rect(-149,-129,298,258);postal.clip()
+  postal.rotate(-.083);postal.drawImage($('post'),-2160,-235)
+  postal.restore()
+  postal.drawImage($('seal'),40,158,396,279)
+  snapshot={a:a.slice(),burst,contact,lightsAt,goatStart,driveStart,showStart,time}
+  $('detail').append(fx)
+  a=mine.slice();burst=time;showStart=null;draw(0)
   showWithRadio($('reader'));$('reader').scrollTop=0
  }else $('paper').classList.toggle('big')
 }
+$('reader').addEventListener('close',()=>{if(fx.parentNode===$('detail'))restore13()})
+$('readHint').onclick=()=>$('paper').click()
+$('detail').onclick=()=>{burst=time}
 $('close').onclick=()=>$('reader').close()
 // Fixed synthetic responses. Only this tab's latest card is added.
 let seed13=2027
@@ -1410,16 +1475,14 @@ function prepare13(){
  winners=totals.map(r=>r.indexOf(Math.max(...r)))
  $('tally').textContent=num(rows13.length)
  if(!mine)return
- const twins=demo.filter(r=>r.join()==mine.join()).length
- const matches=matches23()
- $('personal13').textContent=(twins?'Точно таких же шаров ещё '+num(twins):'Ваш шар пока единственный')+'. Совпало '+matches+' из 8.'
+ $('personal13').textContent='Совпало '+matches23()+' из 8 опций с народным шаром.'
 }
 prepare13();count13($('tally'),rows13.length)
 const jokes=['Режим кота одобрен. Встречи — после сна.','Вся компания в сборе. Даже те, кто был «под вопросом».','Посадочный талон важнее пропуска в офис.','Северное сияние. Без фильтров и согласований.','В бюджете нашлось место даже для мечты.','До офиса два шага. Оба в тапочках.','Земля вызывает музу. Ответ пришёл из другой галактики.','Рабочий день закончится раньше, чем остынет суп.']
-function renderStats(){
+function renderStats(values=winners){
  const fact=(check,txt)=>'<div><b data-total="'+rows13.filter(check).length+'">0</b>'+txt+'</div>'
  $('trivia').innerHTML=fact(r=>r[1]===2&&r[6]===2,'отправили козлёнка в космос')+fact(r=>r[0]===2&&r[5]===1,'работают из дома с котом')+fact(r=>r.every((v,i)=>v===max(i)),'выбрали всё и сразу')
- $('breakdown').innerHTML=['Личное','Работа'].map((name,k)=>'<section><h3>'+name+'</h3>'+winners.map((v,i)=>Math.floor(i/4)!==k?'':`<details><summary><span>${data[i][0]} · <strong>${data[i][v+1]}</strong></span><b>${percent(totals[i][v])}</b><i style="--fill:${percent(totals[i][v])}"></i></summary><div class="results13">${totals[i].map((n,j)=>`<div><span>${data[i][j+1]}${mine?.[i]===j?' · ваш выбор':''}</span><b>${num(n)} · ${percent(n)}</b></div>`).join('')}<p>${jokes[i]}</p></div></details>`).join('')+'</section>').join('')
+ $('breakdown').innerHTML=['Личное','Работа'].map((name,k)=>'<section><h3>'+name+'</h3>'+values.map((v,i)=>Math.floor(i/4)!==k?'':`<details><summary><span>${data[i][0]} · <strong>${data[i][v+1]}</strong></span><b>${percent(totals[i][v])}</b><i style="--fill:${percent(totals[i][v])}"></i></summary><div class="results13">${totals[i].map((n,j)=>`<div><span>${data[i][j+1]}${mine?.[i]===j?' · ваш выбор':''}</span><b>${num(n)} · ${percent(n)}</b></div>`).join('')}<p>${jokes[i]}</p></div></details>`).join('')+'</section>').join('')
  for(const el of $('trivia').querySelectorAll('b'))count13(el,+el.dataset.total)
 }
 const survey=$('survey')
@@ -1433,7 +1496,12 @@ for(const [id,label] of [['goStats','Статистика шаров'],['showGlo
 const narrowGallery=matchMedia('(max-width:960px),(max-aspect-ratio:11/10),(max-height:540px)')
 function alignGallery(){
  if(!survey.open)return
- const slot=$(narrowGallery.matches?'sHead':'sFoot')
+ const portrait=matchMedia('(orientation:portrait)').matches
+ const slot=portrait?$('globe13'):$(narrowGallery.matches?'sHead':'sFoot')
+ const breakdown=$('breakdown')
+ if(portrait&&mode13!=='stats'){
+  if(breakdown.parentNode!==$('sBody'))$('sBody').append(breakdown)
+ }else if(breakdown.parentNode!==$('numbers'))$('trivia').after(breakdown)
  if($('compare').parentNode!==slot)slot.append($('compare'))
  const arrows=document.querySelector('#finish .pageTurns')
  survey.style.setProperty('--pageY',fromCard?(arrows.offsetTop+arrows.offsetHeight/2)+'px':'50%')
@@ -1456,7 +1524,7 @@ function open13(page){
  $('compare').hidden=stats||!(fromCard&&mine)
  $('compare').textContent=own?'Показать народный':'Сравнить с моим'
  const count=num(rows13.length)+' шаров в подборке'
- const match=!stats&&fromCard?'<span>Совпало '+matches23()+' из '+winners.length+'<span class="detail24"> настроек</span></span>':''
+ const match=!stats&&fromCard?'<span>Совпало '+matches23()+' из 8 опций с народным шаром</span>':''
  $('heading13').innerHTML+='<small>'+match+'<span>'+count+'</span></small>'
  if(stats){restore13();renderStats()}
  else{
@@ -1465,6 +1533,7 @@ function open13(page){
    $('glass13').append(fx)
   }
   const values=own?mine:winners
+  renderStats(values)
   ;['votesL','votesR'].forEach((id,k)=>$(id).innerHTML=values.map((v,i)=>Math.floor(i/4)!==k?'':`<div class="${fromCard&&mine[i]===winners[i]?'match13':''}"><span>${data[i][0]}</span><strong>${data[i][v+1]}</strong><em>${percent(totals[i][v])}</em></div>`).join(''))
   a=values.slice();burst=time;lightsAt=goatStart=driveStart=time;contact=time-.5;showStart=null;draw(0)
   if(!reduced)$('glass13').animate([{opacity:.45,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:500})
@@ -1483,6 +1552,7 @@ survey.onclose=()=>{
 }
 // -1: popular globe, 0: postcard, 1: statistics
 let pageTurning=false,touchOrigin=null
+function cardSurface(){return matchMedia('(orientation:portrait)').matches?$('cardBody'):$('finish')}
 function currentPage(){
  return survey.open?(mode13==='stats'?1:-1):0
 }
@@ -1490,7 +1560,7 @@ async function turnPage(direction){
  if(pageTurning||!final||welcome.open||$('reader').open||!deck.hidden)return
  const old=currentPage()
  const target=(old+direction+4)%3-1
- const outgoing=old?$('sBody'):$('finish')
+ const outgoing=old?$('sBody'):cardSurface()
  const tilt=(d)=>'perspective(1400px) translateX('+d*14+'%) rotateY('+d*17+'deg) scale(.96)'
  pageTurning=true
  try{
@@ -1500,7 +1570,7 @@ async function turnPage(direction){
   if(!final||welcome.open||$('reader').open||old!==currentPage())return
   if(target===0)survey.close()
   else open13(target<0?'popular':'stats')
-  const incoming=target?$('sBody'):$('finish')
+  const incoming=target?$('sBody'):cardSurface()
   if(!reduced)await incoming.animate([{transform:tilt(direction),opacity:0},{transform:'none',opacity:1}],{duration:310,easing:'cubic-bezier(.2,.7,.2,1)'}).finished
  }finally{pageTurning=false}
 }
@@ -1536,6 +1606,18 @@ $('total13').onclick=()=>open13('stats')
 $('statsLink').onclick=()=>turnPage(1)
 $('direct13').onclick=()=>turnPage(-1)
 const radio13=$('radio'),deck=$('deck')
+// The player travels into each modal, keeping the home button accessible.
+const galleryHome=$('logo').cloneNode(true)
+galleryHome.id='galleryHome'
+galleryHome.firstElementChild.removeAttribute('id')
+radio13.append(galleryHome)
+galleryHome.onclick=()=>{
+ hideRadio()
+ if($('reader').open)$('reader').close()
+ if(survey.open)survey.close()
+ mode13='';restore13()
+ $('logo').click()
+}
 for(let j=0;j<7;j++){
  let bulb=document.createElement('i'),x=(j+1)/8
  bulb.style.cssText='left:'+x*100+'%;top:'+(2+58*x*(1-x))+'%;animation-delay:-'+j*.61+'s'
