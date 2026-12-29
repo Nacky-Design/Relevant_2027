@@ -18,8 +18,9 @@ with sync_playwright() as w:
  def playing():
   p.wait_for_timeout(500)
   p.wait_for_function('!sound.paused && sound.currentTime>0.14');status()
- assert p.evaluate("sound.paused && !sound.hasAttribute('src')")
- go('radioToggle');go('play');playing()
+ assert p.evaluate("track===0 && sound.hasAttribute('src')")
+ if p.evaluate('sound.paused'):go('listen17')
+ playing();go('radioToggle')
  name='mob' if mobile else 'desk'
  p.screenshot(path=name+'14.jpg',scale='css')
  for i in range(1,6):
