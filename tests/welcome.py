@@ -26,7 +26,9 @@ with sync_playwright() as w:
  tap('all')
  def help_test():
   before=p.evaluate('[levels.join(),track,sound.paused,final,mode13,scrollY]')
+  pos=p.locator("#radioToggle").bounding_box()
   tap('how');check()
+  assert p.locator("#radioToggle").bounding_box()==pos
   assert p.inner_text('#beginYear')=='Вернуться'
   tap('beginYear')
   assert p.evaluate('[levels.join(),track,sound.paused,final,mode13,scrollY]')==before

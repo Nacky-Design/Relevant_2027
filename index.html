@@ -549,14 +549,28 @@ body.final #table19{display:none}
 @media(orientation:landscape) and (min-height:541px){
  #intro{top:max(76px,12%)}
 }
+/* Keep the layout viewport unchanged when native scrollbars disappear. */
+html{scrollbar-gutter:stable}
 html:has(#welcome[open]){overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ #welcome[open],#welcome[open]::backdrop{animation:guideFade .18s ease-out}
+ @keyframes guideFade{from{opacity:0}to{opacity:1}}
+}
 #welcome{color:#fff8ee;background:#101e31;border:1px solid #f9d191a6;border-radius:26px;padding:0;width:min(520px,94vw);max-width:none;max-height:calc(100dvh - max(22px,env(safe-area-inset-top)) - max(22px,env(safe-area-inset-bottom)));margin:auto;overflow:auto;overscroll-behavior:contain;font:400 17px/1.42 Golos,Arial,sans-serif;letter-spacing:-.02em;box-shadow:0 28px 90px #0009;scrollbar-width:thin}
 #welcome::backdrop{background:#100b06b8;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 .story{position:relative;isolation:isolate;text-align:center;padding:0 9% 7%;background:radial-gradient(ellipse at 50% 110%,#224164,transparent 65%),#101e31}
 .story::after{content:"";position:absolute;inset:7px;border-radius:19px;border:1px solid #ffdf9c50;pointer-events:none}
 .village{height:clamp(118px,19dvh,175px);margin:0 -11%;position:relative;overflow:hidden;background:linear-gradient(#0d182c18 46%,#101e31),url(assets/base.webp) center 27%/158% auto no-repeat}
-.village i{position:absolute;inset:-55px 0 0;background:radial-gradient(circle at 16px 17px,#fff 1px,transparent 2px) 0 0/81px 77px,radial-gradient(circle at 50px 22px,#fffd .7px,transparent 1.8px) 0 0/65px 57px;mask-image:linear-gradient(#000 60%,transparent 96%);animation:drift26 8s linear infinite}
-.village i+i{opacity:.65;inset:-60px 0 0 28px;animation-duration:13s;filter:blur(1px)}
+ .village{background-size:100% 100%,172% auto;mask-image:linear-gradient(#000 75%,transparent)}
+.village i{position:absolute;inset:-100% -3% 0;animation:drift26 11s linear infinite}
+.village i+i{animation-duration:17s;animation-delay:-7s;filter:blur(.65px)}
+.village i svg{width:100%;height:50%;display:block;fill:white;stroke:none}
+
+.village span{position:absolute;left:53.35%;top:calc(27% - .16em);width:75px;height:75px;transform:translate(-50%,-50%);background:radial-gradient(circle,#fffde3 0 2%,#ffd684a1 7%,#ffb0444a 24%,transparent 67%);mix-blend-mode:screen;animation:glow27 3.6s ease-in-out infinite alternate}
+@keyframes glow27{from{opacity:.44;}to{opacity:1}}
+#greeting em:before,#greeting em:after{content:"";display:inline-block;width:min(1em,9vw);height:.34em;vertical-align:middle;margin:0 .22em .08em;background:linear-gradient(90deg,transparent,#f3c681);clip-path:polygon(0 48%,69% 48%,79% 38%,84% 0,89% 38%,100% 50%,89% 62%,84% 100%,79% 62%,69% 52%,0 52%)}
+#greeting em:after{transform:scaleX(-1)}
+#steps li{text-wrap:pretty}
 #skipGuide{position:absolute;right:14px;top:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#09172dd9;border:1px solid #ffe8bf80;color:#ffe4b3}
 #greeting{position:relative;margin:-16px 0 24px;font:400 clamp(32px,5.3dvh,48px)/1.06 Arial,sans-serif;letter-spacing:-.055em}
 #greeting em{font:400 1.22em/1.1 F,Georgia,serif;letter-spacing:-.035em;color:#ffda9e}
@@ -579,7 +593,7 @@ html:has(#welcome[open]){overflow:hidden}
  #beginYear{width:100%;font-size:16px;padding:12px 8px;gap:6px}
 }
 @media(max-height:620px){
- .village{height:72px;background-position:center,center 30%}
+ .village{height:72px;background-position:center,center 27%}
  #steps{gap:10px;margin-bottom:14px}
  #greeting{font-size:28px;margin-bottom:12px}
 }
@@ -592,7 +606,7 @@ html:has(#welcome[open]){overflow:hidden}
  #beginYear{position:relative;grid-column:1;align-self:start;font-size:15px}
  #skipGuide{left:12px;top:10px}
 }
-@media(prefers-reduced-motion:reduce){.village i{animation:none}}
+@media(prefers-reduced-motion:reduce){.village i,.village span{animation:none}}
 #steps svg{display:inline-block;vertical-align:-.22em;width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.6}
 #how{position:absolute;left:100%;top:calc(50% - 14px);display:grid;place-items:center;width:44px;height:44px;color:#ffe4bb;border-radius:50%}
 #how svg{width:24px;height:24px}
@@ -608,11 +622,12 @@ html:has(#welcome[open]){overflow:hidden}
  #radioToggle{width:clamp(44px,8vw,68px)}
  .story{min-height:246px}
  .village{background-size:cover,auto 285%;background-position:center,center 30%}
+ .village span,#greeting em:before,#greeting em:after{display:none}
  #greeting{font-size:clamp(22px,3.6vw,28px);padding-top:40px}
  #beginYear{font-size:14px}
 }
 #steps b{white-space:nowrap}
-@keyframes drift26{to{background-position:0 77px,0 57px}}
+@keyframes drift26{0%{transform:translate(0,0)}50%{transform:translate(2%,25%)}100%{transform:translate(0,50%)}}
 @media(orientation:landscape) and (max-width:740px){
  .columns h2{font-size:min(5.7dvh,2.7vw)}
  #radioToggle{width:46px}
@@ -620,17 +635,38 @@ html:has(#welcome[open]){overflow:hidden}
 @media(orientation:landscape) and (min-width:1000px) and (max-width:1150px){
  #how{left:100%;right:auto}
 }
+.drift27{position:absolute;left:0;bottom:0;width:55%;height:100%;background:radial-gradient(ellipse 85% 33% at 12% 106%,#182b4200 10%,#6884a4 75%,#e7f2ff 96%,transparent 100%);mask-image:linear-gradient(#000 73%,transparent 96%)}
+.drift27:after{content:"";position:absolute;left:16%;bottom:21%;height:65%;aspect-ratio:1;background:url(assets/goat.webp) center/contain no-repeat;filter:drop-shadow(1px 2px 3px #12203088)}
+@media(orientation:landscape) and (max-height:540px){
+ .drift27{left:0;top:0;width:100%;height:38%;background:none;mask-image:linear-gradient(#000 78%,transparent 98%)}
+ .drift27:after{left:54%;height:89%;bottom:0;transform:translateX(-50%)}
+ #greeting{padding-top:69px}
+}
+.frame27{position:absolute;inset:8px;z-index:1;pointer-events:none;color:#ffdc99}
+.frame27 svg{position:absolute;width:50px;height:50px;fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #36200388)}
+.frame27 svg:nth-child(1){top:0;left:0}
+.frame27 svg:nth-child(2){top:0;right:0;transform:scaleX(-1)}
+.frame27 svg:nth-child(3){bottom:0;right:0;transform:rotate(180deg)}
+.frame27 svg:nth-child(4){bottom:0;left:0;transform:scaleY(-1)}
+#skipGuide{top:22px;right:22px}
+@media(max-width:540px),(max-height:620px){
+ .frame27 svg{width:36px;height:36px}
+ #skipGuide{top:16px;right:16px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #skipGuide{left:16px;right:auto}
+}
 </style><body><dialog id="welcome" aria-labelledby="greeting" aria-describedby="steps">
- <div class="story">
-  <div class="village" aria-hidden="true"><i></i><i></i></div>
+ <div class="story"><div class="frame27" aria-hidden="true"><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M.5 51V29Q.5 20 8 16C16 12 17 4 11 5C7 5 6 11 10 10M51 .5H29Q20 .5 16 8C12 16 4 17 5 11Q5 7 9 7" opacity=".86"/><path d="M5 36Q5 24 11 21Q15 19 16 22Q17 25 14 25M36 5Q24 5 21 11Q19 15 22 16Q25 17 25 14" opacity=".72"/><path fill="currentColor" stroke="none" d="M18 12L19.5 16.5 24 18 19.5 19.5 18 24 16.5 19.5 12 18 16.5 16.5Z M5 37L7 41 5 45 3 41Z M37 5L41 3 45 5 41 7Z"/></svg></div>
+  <div class="village" aria-hidden="true"><div class="drift27"></div><i><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="491" cy="179" r="1.4" opacity="0.5"/><circle cx="201" cy="18" r="0.8" opacity="0.5"/><circle cx="341" cy="64" r="1.4" opacity="0.6"/><circle cx="187" cy="63" r="1" opacity="0.6"/><circle cx="73" cy="163" r="0.8" opacity="0.7"/><circle cx="435" cy="106" r="0.8" opacity="0.8"/><circle cx="450" cy="89" r="0.8" opacity="0.8"/><circle cx="489" cy="64" r="1" opacity="0.7"/><circle cx="345" cy="156" r="1" opacity="0.8"/><circle cx="144" cy="25" r="1.8" opacity="0.5"/><circle cx="38" cy="174" r="0.8" opacity="0.4"/><circle cx="470" cy="38" r="1.4" opacity="0.7"/><circle cx="52" cy="44" r="0.8" opacity="0.6"/><circle cx="154" cy="88" r="1.8" opacity="0.3"/><circle cx="315" cy="112" r="1.8" opacity="0.5"/><circle cx="12" cy="92" r="1" opacity="0.5"/><circle cx="181" cy="123" r="1.4" opacity="0.7"/><circle cx="62" cy="132" r="1" opacity="0.4"/><circle cx="212" cy="125" r="0.8" opacity="0.5"/><circle cx="346" cy="14" r="1.8" opacity="0.5"/><circle cx="117" cy="77" r="1.4" opacity="0.7"/><circle cx="84" cy="76" r="1.8" opacity="0.6"/><circle cx="291" cy="131" r="0.8" opacity="0.7"/><circle cx="23" cy="72" r="1" opacity="0.6"/><circle cx="123" cy="0" r="0.8" opacity="0.5"/><circle cx="194" cy="75" r="0.8" opacity="0.3"/><circle cx="433" cy="105" r="1.8" opacity="0.8"/><circle cx="3" cy="46" r="1.4" opacity="0.8"/><circle cx="14" cy="158" r="1" opacity="0.4"/><circle cx="390" cy="49" r="1.4" opacity="0.6"/><circle cx="64" cy="88" r="0.8" opacity="0.4"/><circle cx="64" cy="20" r="1.4" opacity="0.4"/><circle cx="140" cy="118" r="1.8" opacity="0.3"/><circle cx="238" cy="152" r="1.4" opacity="0.5"/><circle cx="31" cy="168" r="1.8" opacity="0.4"/><circle cx="319" cy="136" r="1.8" opacity="0.4"/><circle cx="447" cy="77" r="1" opacity="0.7"/><circle cx="153" cy="85" r="0.8" opacity="0.4"/><circle cx="127" cy="120" r="0.8" opacity="0.4"/><circle cx="444" cy="81" r="1.4" opacity="0.3"/><circle cx="129" cy="26" r="1.8" opacity="0.3"/><circle cx="383" cy="52" r="1" opacity="0.7"/><circle cx="20" cy="47" r="1.8" opacity="0.3"/><circle cx="454" cy="154" r="0.8" opacity="0.4"/></svg><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="491" cy="179" r="1.4" opacity="0.5"/><circle cx="201" cy="18" r="0.8" opacity="0.5"/><circle cx="341" cy="64" r="1.4" opacity="0.6"/><circle cx="187" cy="63" r="1" opacity="0.6"/><circle cx="73" cy="163" r="0.8" opacity="0.7"/><circle cx="435" cy="106" r="0.8" opacity="0.8"/><circle cx="450" cy="89" r="0.8" opacity="0.8"/><circle cx="489" cy="64" r="1" opacity="0.7"/><circle cx="345" cy="156" r="1" opacity="0.8"/><circle cx="144" cy="25" r="1.8" opacity="0.5"/><circle cx="38" cy="174" r="0.8" opacity="0.4"/><circle cx="470" cy="38" r="1.4" opacity="0.7"/><circle cx="52" cy="44" r="0.8" opacity="0.6"/><circle cx="154" cy="88" r="1.8" opacity="0.3"/><circle cx="315" cy="112" r="1.8" opacity="0.5"/><circle cx="12" cy="92" r="1" opacity="0.5"/><circle cx="181" cy="123" r="1.4" opacity="0.7"/><circle cx="62" cy="132" r="1" opacity="0.4"/><circle cx="212" cy="125" r="0.8" opacity="0.5"/><circle cx="346" cy="14" r="1.8" opacity="0.5"/><circle cx="117" cy="77" r="1.4" opacity="0.7"/><circle cx="84" cy="76" r="1.8" opacity="0.6"/><circle cx="291" cy="131" r="0.8" opacity="0.7"/><circle cx="23" cy="72" r="1" opacity="0.6"/><circle cx="123" cy="0" r="0.8" opacity="0.5"/><circle cx="194" cy="75" r="0.8" opacity="0.3"/><circle cx="433" cy="105" r="1.8" opacity="0.8"/><circle cx="3" cy="46" r="1.4" opacity="0.8"/><circle cx="14" cy="158" r="1" opacity="0.4"/><circle cx="390" cy="49" r="1.4" opacity="0.6"/><circle cx="64" cy="88" r="0.8" opacity="0.4"/><circle cx="64" cy="20" r="1.4" opacity="0.4"/><circle cx="140" cy="118" r="1.8" opacity="0.3"/><circle cx="238" cy="152" r="1.4" opacity="0.5"/><circle cx="31" cy="168" r="1.8" opacity="0.4"/><circle cx="319" cy="136" r="1.8" opacity="0.4"/><circle cx="447" cy="77" r="1" opacity="0.7"/><circle cx="153" cy="85" r="0.8" opacity="0.4"/><circle cx="127" cy="120" r="0.8" opacity="0.4"/><circle cx="444" cy="81" r="1.4" opacity="0.3"/><circle cx="129" cy="26" r="1.8" opacity="0.3"/><circle cx="383" cy="52" r="1" opacity="0.7"/><circle cx="20" cy="47" r="1.8" opacity="0.3"/><circle cx="454" cy="154" r="0.8" opacity="0.4"/></svg></i><i><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="287" cy="138" r="1" opacity="0.3"/><circle cx="454" cy="93" r="1.4" opacity="0.8"/><circle cx="514" cy="53" r="1.8" opacity="0.8"/><circle cx="195" cy="41" r="0.8" opacity="0.5"/><circle cx="246" cy="133" r="1" opacity="0.8"/><circle cx="329" cy="97" r="1.8" opacity="0.5"/><circle cx="67" cy="62" r="0.8" opacity="0.7"/><circle cx="49" cy="178" r="1" opacity="0.3"/><circle cx="501" cy="139" r="0.8" opacity="0.6"/><circle cx="106" cy="168" r="1" opacity="0.5"/><circle cx="497" cy="179" r="1.4" opacity="0.8"/><circle cx="391" cy="86" r="0.8" opacity="0.6"/><circle cx="353" cy="92" r="1.8" opacity="0.5"/><circle cx="499" cy="48" r="1" opacity="0.7"/><circle cx="245" cy="57" r="1.4" opacity="0.3"/><circle cx="315" cy="177" r="1.4" opacity="0.8"/><circle cx="168" cy="103" r="1.8" opacity="0.5"/><circle cx="430" cy="67" r="0.8" opacity="0.4"/><circle cx="112" cy="134" r="1.8" opacity="0.7"/><circle cx="42" cy="14" r="1.8" opacity="0.4"/><circle cx="269" cy="25" r="0.8" opacity="0.4"/><circle cx="250" cy="76" r="1.8" opacity="0.7"/><circle cx="264" cy="70" r="0.8" opacity="0.4"/><circle cx="57" cy="116" r="0.8" opacity="0.3"/><circle cx="250" cy="138" r="1.4" opacity="0.8"/><circle cx="153" cy="28" r="0.8" opacity="0.8"/><circle cx="233" cy="6" r="1.4" opacity="0.6"/><circle cx="347" cy="0" r="1.8" opacity="0.8"/><circle cx="87" cy="136" r="0.8" opacity="0.5"/><circle cx="288" cy="172" r="0.8" opacity="0.3"/><circle cx="182" cy="156" r="1" opacity="0.4"/><circle cx="19" cy="143" r="1.4" opacity="0.6"/><circle cx="46" cy="95" r="0.8" opacity="0.6"/><circle cx="154" cy="84" r="1.8" opacity="0.5"/><circle cx="287" cy="51" r="1.4" opacity="0.5"/><circle cx="197" cy="105" r="1.8" opacity="0.7"/><circle cx="138" cy="16" r="1.8" opacity="0.8"/><circle cx="445" cy="100" r="1.8" opacity="0.5"/><circle cx="445" cy="111" r="1" opacity="0.3"/><circle cx="126" cy="35" r="1.8" opacity="0.4"/><circle cx="145" cy="72" r="1.8" opacity="0.7"/><circle cx="398" cy="84" r="1" opacity="0.5"/><circle cx="342" cy="23" r="0.8" opacity="0.3"/><circle cx="506" cy="42" r="1.8" opacity="0.3"/></svg><svg viewBox="0 0 520 180" preserveAspectRatio="none"><circle cx="287" cy="138" r="1" opacity="0.3"/><circle cx="454" cy="93" r="1.4" opacity="0.8"/><circle cx="514" cy="53" r="1.8" opacity="0.8"/><circle cx="195" cy="41" r="0.8" opacity="0.5"/><circle cx="246" cy="133" r="1" opacity="0.8"/><circle cx="329" cy="97" r="1.8" opacity="0.5"/><circle cx="67" cy="62" r="0.8" opacity="0.7"/><circle cx="49" cy="178" r="1" opacity="0.3"/><circle cx="501" cy="139" r="0.8" opacity="0.6"/><circle cx="106" cy="168" r="1" opacity="0.5"/><circle cx="497" cy="179" r="1.4" opacity="0.8"/><circle cx="391" cy="86" r="0.8" opacity="0.6"/><circle cx="353" cy="92" r="1.8" opacity="0.5"/><circle cx="499" cy="48" r="1" opacity="0.7"/><circle cx="245" cy="57" r="1.4" opacity="0.3"/><circle cx="315" cy="177" r="1.4" opacity="0.8"/><circle cx="168" cy="103" r="1.8" opacity="0.5"/><circle cx="430" cy="67" r="0.8" opacity="0.4"/><circle cx="112" cy="134" r="1.8" opacity="0.7"/><circle cx="42" cy="14" r="1.8" opacity="0.4"/><circle cx="269" cy="25" r="0.8" opacity="0.4"/><circle cx="250" cy="76" r="1.8" opacity="0.7"/><circle cx="264" cy="70" r="0.8" opacity="0.4"/><circle cx="57" cy="116" r="0.8" opacity="0.3"/><circle cx="250" cy="138" r="1.4" opacity="0.8"/><circle cx="153" cy="28" r="0.8" opacity="0.8"/><circle cx="233" cy="6" r="1.4" opacity="0.6"/><circle cx="347" cy="0" r="1.8" opacity="0.8"/><circle cx="87" cy="136" r="0.8" opacity="0.5"/><circle cx="288" cy="172" r="0.8" opacity="0.3"/><circle cx="182" cy="156" r="1" opacity="0.4"/><circle cx="19" cy="143" r="1.4" opacity="0.6"/><circle cx="46" cy="95" r="0.8" opacity="0.6"/><circle cx="154" cy="84" r="1.8" opacity="0.5"/><circle cx="287" cy="51" r="1.4" opacity="0.5"/><circle cx="197" cy="105" r="1.8" opacity="0.7"/><circle cx="138" cy="16" r="1.8" opacity="0.8"/><circle cx="445" cy="100" r="1.8" opacity="0.5"/><circle cx="445" cy="111" r="1" opacity="0.3"/><circle cx="126" cy="35" r="1.8" opacity="0.4"/><circle cx="145" cy="72" r="1.8" opacity="0.7"/><circle cx="398" cy="84" r="1" opacity="0.5"/><circle cx="342" cy="23" r="0.8" opacity="0.3"/><circle cx="506" cy="42" r="1.8" opacity="0.3"/></svg></i><span></span></div>
   <button id="skipGuide" aria-label="Закрыть инструкцию"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h2 id="greeting">Соберите свой<br><em>Новый год</em></h2>
   <ol id="steps">
    <li>Двигайте ползунки в разделах <b>«Личное»</b> и <b>«Работа»</b>. Смотрите, как оживает снежный шар.</li>
    <li>Чтобы начать заново, нажмите <b><svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17a7 7 0 0 1 12 0M5 20h14M2 11a10 10 0 0 1 4-6m16 6a10 10 0 0 0-4-6M6 2v4H2m16-4v4h4M12 11v3m-1.5-1.5h3"/></svg> «Встряхнуть»</b>.</li>
-   <li>Нажмите <b>«Моя открытка»</b>. Там можно скачать поздравление со своим шаром и стихами.</li>
+   <li>Нажмите <b>«Моя открытка»</b> и скачайте её со своим шаром и персональным поздравительным стишком.</li>
   </ol>
-  <button class="primary" id="beginYear" autofocus>Настроить свой 2027-й <span aria-hidden="true">→</span></button>
+  <button class="primary" id="beginYear" autofocus>Настройте свой 2027-й <span aria-hidden="true">→</span></button>
  </div>
 </dialog>
 <script>
@@ -1067,7 +1103,7 @@ prepareFile()
 $('back').focus({preventScroll:true})}
 $('back').onclick=()=>{clearFile();$('paper').classList.remove('big');final=false;document.body.classList.remove('final');document.documentElement.style.overflow='';scrollTo(0,document.documentElement.scrollHeight);layout();$('make').focus({preventScroll:true})}
 $('logo').onclick=()=>{if(final)$('back').click();scrollTo({top:0,behavior:'smooth'})}
-function tick(now){let dt=Math.min(.07,(now-last)/1000);if((snapshot||(!final&&!survey.open))&&dt>=.022&&!window.manual&&(!reduced||(!snapshot&&a.some((v,i)=>v!==levels[i])))){last=now;if(!reduced)time+=dt;draw(dt)}requestAnimationFrame(tick)}
+function tick(now){let dt=Math.min(.07,(now-last)/1000);if(!welcome.open&&(snapshot||(!final&&!survey.open))&&dt>=.022&&!window.manual&&(!reduced||(!snapshot&&a.some((v,i)=>v!==levels[i])))){last=now;if(!reduced)time+=dt;draw(dt)}requestAnimationFrame(tick)}
 Promise.all([...Array.from(document.images,im=>im.decode()),document.fonts.load('76px F').catch(()=>[]),document.fonts.load('47px Card').catch(()=>[])]).then(()=>{
 let p=scene.getContext('2d');plinth(p);prepareLights()
 $('base').style.display='none';layout();ready=true;$('total13').disabled=false;$('make').disabled=false;draw(0);requestAnimationFrame(tick)}).catch(()=>{$('make').disabled=false;$('make').textContent='Загрузить заново';$('make').onclick=()=>location.reload()})
