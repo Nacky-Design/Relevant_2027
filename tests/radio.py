@@ -18,10 +18,10 @@ with sync_playwright() as w:
  def playing():
   p.wait_for_timeout(500)
   p.wait_for_function('!sound.paused && sound.currentTime>0.14');status()
- assert p.evaluate("track===0 && sound.hasAttribute('src')")
+ assert p.evaluate("track===0 && sound.paused && !sound.hasAttribute('src')")
  assert p.locator('#listen17').count()==0
  print('Before any gesture',p.evaluate('[sound.paused,sound.currentTime]'))
- go('radioToggle')
+ go("enter");playing();go("radioToggle")
  playing()
  name='mob' if mobile else 'desk'
  p.screenshot(path=name+'14.jpg',scale='css')
@@ -34,7 +34,7 @@ with sync_playwright() as w:
  p.evaluate("sound.currentTime=sound.duration-.4")
  p.wait_for_function("track===5")
  playing()
- go('hideDeck');go('total13');go('showGlobe')
+ go("hideDeck");go("logo");p.wait_for_function("hero");go("total13");go('showGlobe')
  assert p.evaluate("winners.join('')==='22213122' && rows13.length===1247")
  go('compact14');assert p.evaluate('sound.paused')
  go('compact14');playing()
